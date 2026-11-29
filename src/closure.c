@@ -1,3 +1,0 @@
-SetOfItems closure(Item* item) {
-    
-}
