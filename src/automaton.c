@@ -1,210 +1,123 @@
 #include <stdio.h>
-#include <stdlib.h>
-#include <ctype.h>
 #include "include/token.h"
 #include "include/automaton.h"
 
-TokenType handle_state_transition(StateType *state, char caracter)
+int handle_state_transition(StateType *state, char caracter)
 {
-    StateType newState = Unknown;
-    TokenType probTokenType;
-    TokenType ignToken = TokenNULL;
-    switch (caracter) {
-            case '$':
+    StateType newState = Undefined;
+    TokenType tokenType = infer_token_from_initial_char(caracter);
+
+    switch (tokenType) {
+            case TokenEOF:
                 newState = StateEOF;
                 break;
-            case '{':
+            case TokenLBrack:
+            case TokenRBrack:
+            case TokenSemicolon:
+            case TokenLParen:
+            case TokenRParen:
+            case TokenComma:
                 newState = Markup;
-                probTokenType = TokenLBrack;
                 break;
-            case '}':
-                newState = Markup;
-                probTokenType = TokenRBrack;
+            case TokenBinop:
+                switch (caracter)
+                {
+                    case '>':
+                        newState = GreatherThan;
+                        break;
+                    case '<':
+                        newState = LessThan;
+                        break;
+                    case '=':
+                        newState = Equal;
+                        break;
+                    case '!':
+                        newState = Different;
+                        break;
+                    default:
+                        newState = GenericBinop;
+                }
                 break;
-            case ';':
-                newState = Markup;
-                probTokenType = TokenSemicolon;
-                break;
-            case '(':
-                newState = Markup;
-                probTokenType = TokenLParen;
-                break;
-            case ')':
-                newState = Markup;
-                probTokenType = TokenRParen;
-                break;
-            case '+':
-                newState = GenericBinop;
-                break;
-            case '-':
-                newState = GenericBinop;
-                break;
-            case '/':
-                newState = GenericBinop;
-                break;
-            case '\%':
-                newState = GenericBinop;
-                break;
-            case '>':
-                newState = GreatherThan;
-                break;
-            case '<':
-                newState = LessThan;
-                break;
-            case '=':
-                newState = Equal;
-                break;
-            case '!':
-                newState = Different;
-                break;
-            case '|':
-                newState = GenericBinop;
-                break;
-            case '&':
-                newState = GenericBinop;
-                break;
-            case ',':
-                newState = Markup;
-                probTokenType = TokenComma;
-                break;
-            case '\n':
+            case TokenIgn:
                 newState = Ign;
-                ignToken = TokenIgn;
                 break;
-            case ' ':
-                newState = Ign;
-                ignToken = TokenIgn;
-                break;
-            case '\t':
-                ignToken = Ign;
-                newState = Start;
-                break;
-            case '#':
+            case TokenComment:
                 newState = Comment;
                 break;
             default:
-                newState = Unknown;
+                newState = Undefined;
     }
 
-    if (*state == Start)
+    switch (*state)
     {
-        if (newState == Unknown)
-        {
-            if (isalpha(caracter) || caracter == '_')
-                *state = Id;
-            else if (isdigit(caracter)) 
-                *state = Numeric;
-            else 
-                *state = Error;
-        }
-        else
-            *state = newState;
-        return TokenNULL;
-    }
-    else if (*state == Id) {
-        if (newState == Unknown)
-        {
-            if (isalpha(caracter) || caracter == '_' || isdigit(caracter))
+        case Start:
+            if (newState == Undefined)
             {
-                *state = Id;
-                return TokenNULL;
+                switch(tokenType)
+                {
+                    case TokenID:
+                        *state = Id;
+                        break;
+                    case TokenInt:
+                        *state = Numeric;
+                        break;
+                    default:
+                        *state = Error;
+                }
+            }
+            else if (newState == StateEOF)
+            {
+                *state = StateEOF;
+                return 1;
             }
             else
-            {
-                *state = Error;
-            }
-        }
-        *state = Start;
-        return TokenID;
-    }
-    else if (*state == Comment) 
-    {
-        if (caracter == '\n')
-        {
-            *state = Start;
-            return TokenComment;
-        }
-        return TokenNULL;
-    }
-    else if (*state == Numeric)
-    {
-        if (newState == Unknown)
-        {
-            if (!isdigit(caracter))
-            {
-                *state = Start;
-            }
-            else
-            {
-                *state = Error;
-            }
-        }
-        return TokenInt;
-    }
-    else if (*state == GreatherThan || *state == LessThan || *state == Equal || *state == Different)
-    {
-        
-        if (caracter == '=')
-        {
-            *state = GenericBinop;
-            return TokenNULL;
-        }
+                *state = newState;
+            return 0;
 
+        case Id:
+            if  (newState == Undefined && 
+                (tokenType == TokenID || tokenType == TokenInt))
+            {
+                return 0;
+            }
+            return 1;
+            
+        case Comment:
+            if (caracter == '\n')
+            {
+                return 1;
+            }
+            return 0;
         
-        if (!newState == Unknown && (isalpha(caracter) || caracter == '_' || isdigit(caracter)))
-        {
+        case Numeric:
+            if (newState == Undefined && tokenType == TokenInt)
+            {
+                return 0;
+            }
+            return 1;
+        
+        case GreatherThan:
+        case LessThan:
+        case Equal:
+        case Different:
+            if (caracter == '=')
+            {
+                *state = GenericBinop;
+                return 0;
+            }
+
+            return 1;
+        
+        case StateEOF:
             *state = Error;
-        }
-
-        *state = Start;
-        if (newState == Different)
-            return TokenUnop;
-        return TokenBinop;
-    }
-    else if (*state == StateEOF)
-    {
-        if (caracter == '\0')
-        {
-            *state = Start;
-        }
-        *state = Error;
-        return TokenEOF;
-    }
-    else if (*state == GenericBinop)
-    {
-        if (newState == Unknown)
-        {
-            if (!newState == Unknown && (isalpha(caracter) || caracter == '_' || isdigit(caracter)))
-                *state = Error;
-            else
-                *state = Start;
-        }
-        return TokenBinop;
-    }
-    else if (*state == Markup)
-    {
-        if (newState == Unknown)
-        {
-            if (!newState == Unknown && (isalpha(caracter) || caracter == '_' || isdigit(caracter)))
-                *state = Error;
-            else
-                *state = Start;
-        }
-        return probTokenType;
-    }
-    else if (*state == Ign) 
-    {
-        if (newState == Unknown)
-        {
-            if (!newState == Unknown && (isalpha(caracter) || caracter == '_' || isdigit(caracter)))
-                *state = Error;
-            else
-                *state = Start;
-        }
-        return TokenIgn;
-    }
-    else {
-        *state = Error;
-        return TokenNULL;
+            return 1;
+        
+        case GenericBinop:
+        case Markup:
+        case Ign:
+        case Error:
+            return 1;
+        default:
+            fprintf(stderr, "Error: Non expected state reached -> %d\n", *state);
     }
 }

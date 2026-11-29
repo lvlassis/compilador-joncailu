@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
 #include "include/token.h"
 
 
@@ -29,11 +30,85 @@ TokenType lookup_token(const char *lexeme)
     return TokenID;
 }
 
-void token_print(const Token *t) {
-    printf("Lexema: %s | TokenNumber: %d\n", t->lexeme, t->type);
+TokenType infer_token_from_initial_char(const char initial_char)
+{
+    TokenType tokenType;
+    switch (initial_char) {
+        case '\0':
+        case EOF:
+            tokenType = TokenEOF;
+            break;
+        case '{':
+            tokenType = TokenLBrack;
+            break;
+        case '}':
+            tokenType = TokenRBrack;
+            break;
+        case ';':
+            tokenType = TokenSemicolon;
+            break;
+        case '(':
+            tokenType = TokenLParen;
+            break;
+        case ')':
+            tokenType = TokenRParen;
+            break;
+        case '+':
+        case '-':
+        case '/':
+        case '\%':
+        case '>':
+        case '<':
+        case '|':
+        case '&':
+        case '=':
+            tokenType = TokenBinop;
+            break;
+        case '!':
+            tokenType = TokenUnop;
+            break;
+        case ',':
+            tokenType = TokenComma;
+            break;
+        case '\n':
+        case ' ':
+        case '\t':
+            tokenType = TokenIgn;
+            break;
+        case '#':
+            tokenType = TokenComment;
+            break;
+        default:
+            if (isalpha(initial_char) || initial_char == '_')
+                tokenType = TokenID;
+            else if (isdigit(initial_char)) 
+                tokenType = TokenID;
+            else 
+                tokenType = TokenNULL;
+    }
+    return tokenType;
+}
+
+void token_print(const Token *t)
+{   
+    switch (t->lexeme[0])
+    {
+        case ' ':
+            printf("Lexema: [' '] | TokenNumber: %d\n", t->type);
+            break;
+        case '\t':
+            printf("Lexema: ['\\t'] | TokenNumber: %d\n", t->type);
+            break;
+        case '\n':
+            printf("Lexema: ['\\n'] | TokenNumber: %d\n", t->type);
+            break;
+        default:
+            printf("Lexema: [%s] | TokenNumber: %d\n", t->lexeme, t->type);
+    }
 }
 
 void free_token (Token *token)
 {
-    free(token->lexeme);
+    if (token->type != TokenNULL)
+        free(token->lexeme);
 }

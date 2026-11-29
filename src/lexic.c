@@ -10,39 +10,75 @@ Token lexic_read_token(CompilerContext* ctx) {
     int cursor = ctx->current_pos;          // Posição do cursor na string
     int auxCursor = cursor;
     char value = ctx->source_code[cursor];   // Valor do cursor
+
     StateType state = Start;                // Estado do autômato
-    TokenType tokenType = TokenNULL;
 
-    int shift = 0;
+    // Estima token baseado no primeiro caractere
+    // A única imprecisão é quando este é '!'
+    // Neste caso, o token inicialmente é tido como 'TokenUnop'
+    // Mas caso haja um '=' logo em seguida, a classificação correta é 'TokenBinop'
+    // Isso é corrigido com o auxílio do estado terminal após a finalização do autômato
+    TokenType tokenType = infer_token_from_initial_char(value);
+    Token finalToken;
 
-    for (int i = 0; tokenType == TokenNULL; i++)
+    int tokenFound = 0;
+    for (int i = 0; !tokenFound; i++)
     {
         auxCursor = cursor + i;
         value = ctx->source_code[auxCursor];
 
-        tokenType = handle_state_transition(&state, value);
-        if (state == Error)
+        tokenFound = handle_state_transition(&state, value);
+    }
+
+    int lexemeLenght = auxCursor - cursor;
+    if (state == Error)
+    {
+        int error_position = ctx->current_pos;
+        fprintf(stderr, "Lexic Error (l: %d, c: %d): Caracter not expected '%c'\n", 
+            ctx->row, ctx->column, ctx->source_code[error_position]);
+        finalToken = (Token) {TokenNULL, ""};
+    }
+    else
+    {
+        if (state != StateEOF)
         {
-            printf("Error!");
-            break;
+            char *lexemeCopy = (char *)malloc((lexemeLenght + 1) * sizeof(char));
+            if (lexemeCopy == NULL) {
+                fprintf(stderr, "Erro de alocação de memória.\n");
+                finalToken = (Token) {TokenNULL, ""};
+            }
+            else
+            {
+                strncpy(lexemeCopy, ctx->source_code + ctx->current_pos, lexemeLenght);
+                lexemeCopy[lexemeLenght] = '\0';
+
+                // Determina se o token realmente é um ID ou uma palavra reservada
+                if (tokenType == TokenID)
+                    tokenType = lookup_token(lexemeCopy);
+                
+                // Corrige a estimativa inicial, caso o lexema seja um '!='
+                // Por conta do token inicial, o token estimado é 'TokenUnop'
+                // quando na realidade é 'TokenBinop'
+                else if (tokenType == TokenUnop && state == GenericBinop)
+                    tokenType = TokenBinop;
+
+                finalToken = (Token) {tokenType, lexemeCopy};
+            }
+
+            // Atualiza número de linha e coluna
+            if (tokenType == TokenIgn && lexemeCopy[0] == '\n')
+            {
+                ctx->row += 1;
+                ctx->column = 0;
+            }
+        }
+        else
+        {
+            finalToken = (Token) {tokenType, (char*) EOF};
         }
     }
 
-    char *charCopy = (char *)malloc((auxCursor + 1) * sizeof(char));
-    
-    if (charCopy == NULL) {
-        printf("Erro de alocação de memória.\n");
-        return (Token) {TokenNULL, ""};
-    }
-
-    strncpy(charCopy, ctx->source_code, auxCursor);
-    charCopy[auxCursor] = '\0';
-    
-    ctx->source_code += auxCursor;
-    if (tokenType == TokenID)
-    {
-        tokenType = lookup_token(charCopy);
-    }
-    Token t = {tokenType, charCopy};
-    return t;
+    ctx->current_pos = auxCursor;
+    ctx->column += lexemeLenght;
+    return finalToken;
 }

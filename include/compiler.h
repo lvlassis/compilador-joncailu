@@ -6,6 +6,8 @@
 typedef struct {
     char *source_code; // Código fonte a ser compilado (str)
     int current_pos;
+    int row;
+    int column;
 } CompilerContext;
 
 #endif // COMPILER_H
