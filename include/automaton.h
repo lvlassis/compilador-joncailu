@@ -12,7 +12,7 @@ typedef enum {
     GenericBinop,
     Markup,
     Ign,
-    Unknown
+    Undefined
 } StateType;
 
-TokenType handle_state_transition(StateType *state, char caracter);
+int handle_state_transition(StateType *state, char caracter);
