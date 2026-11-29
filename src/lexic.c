@@ -7,11 +7,11 @@
 
 // Função que retorna o próximo token, consumindo parte da string
 Token lexic_read_token(CompilerContext* ctx) {
-    int cursor = ctx->current_pos;          // Posição do cursor na string
-    int auxCursor = cursor;
-    char value = ctx->source_code[cursor];   // Valor do cursor
-
+    Token finalToken;
     StateType state = Start;                // Estado do autômato
+    DoubleBuffer *source_code = &ctx->sc;
+
+    char value = get_char(source_code);   // Valor do cursor
 
     // Estima token baseado no primeiro caractere
     // A única imprecisão é quando este é '!'
@@ -19,23 +19,27 @@ Token lexic_read_token(CompilerContext* ctx) {
     // Mas caso haja um '=' logo em seguida, a classificação correta é 'TokenBinop'
     // Isso é corrigido com o auxílio do estado terminal após a finalização do autômato
     TokenType tokenType = infer_token_from_initial_char(value);
-    Token finalToken;
 
     int tokenFound = 0;
-    for (int i = 0; !tokenFound; i++)
+    while (!tokenFound)
     {
-        auxCursor = cursor + i;
-        value = ctx->source_code[auxCursor];
-
+        value = get_char(source_code);
         tokenFound = handle_state_transition(&state, value);
+
+        if (tokenFound)
+            break;
+        advance(source_code);
     }
 
-    int lexemeLenght = auxCursor - cursor;
+    int lexemeLenght = get_lexeme_lenght(source_code);
     if (state == Error)
     {
-        int error_position = ctx->current_pos;
+        char charOut[2];
+        extract_lexeme(source_code, charOut);
+
         fprintf(stderr, "Lexic Error (l: %d, c: %d): Caracter not expected '%c'\n", 
-            ctx->row, ctx->column, ctx->source_code[error_position]);
+            ctx->row, ctx->column, charOut[0]);
+
         finalToken = (Token) {TokenNULL, ""};
     }
     else
@@ -49,9 +53,8 @@ Token lexic_read_token(CompilerContext* ctx) {
             }
             else
             {
-                strncpy(lexemeCopy, ctx->source_code + ctx->current_pos, lexemeLenght);
-                lexemeCopy[lexemeLenght] = '\0';
 
+                extract_lexeme(source_code, lexemeCopy);
                 // Determina se o token realmente é um ID ou uma palavra reservada
                 if (tokenType == TokenID)
                     tokenType = lookup_token(lexemeCopy);
@@ -78,7 +81,6 @@ Token lexic_read_token(CompilerContext* ctx) {
         }
     }
 
-    ctx->current_pos = auxCursor;
     ctx->column += lexemeLenght;
     return finalToken;
 }
