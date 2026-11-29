@@ -7,7 +7,7 @@
 int handle_state_transition(StateType *state, char caracter)
 {
     StateType newState = Undefined;
-    TokenType tokenType = get_token_from_initial_char(caracter);
+    TokenType tokenType = infer_token_from_initial_char(caracter);
     
     switch (tokenType) {
             case StateEOF:

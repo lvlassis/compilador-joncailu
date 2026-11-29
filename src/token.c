@@ -29,7 +29,7 @@ TokenType lookup_token(const char *lexeme)
     return TokenID;
 }
 
-TokenType get_token_from_initial_char(const char initial_char)
+TokenType infer_token_from_initial_char(const char initial_char)
 {
     TokenType tokenType;
     switch (initial_char) {

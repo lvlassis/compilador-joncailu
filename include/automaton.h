@@ -1,3 +1,5 @@
+#ifndef AUTOMATON_DEFINITION
+#define AUTOMATON_DEFINITION
 typedef enum {
     Start,
     Id,
@@ -16,3 +18,4 @@ typedef enum {
 } StateType;
 
 int handle_state_transition(StateType *state, char caracter);
+#endif
