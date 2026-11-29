@@ -6,9 +6,9 @@ int handle_state_transition(StateType *state, char caracter)
 {
     StateType newState = Undefined;
     TokenType tokenType = infer_token_from_initial_char(caracter);
-    
+
     switch (tokenType) {
-            case StateEOF:
+            case TokenEOF:
                 newState = StateEOF;
                 break;
             case TokenLBrack:
@@ -37,6 +37,7 @@ int handle_state_transition(StateType *state, char caracter)
                     default:
                         newState = GenericBinop;
                 }
+                break;
             case TokenIgn:
                 newState = Ign;
                 break;
@@ -66,7 +67,7 @@ int handle_state_transition(StateType *state, char caracter)
             }
             else if (newState == StateEOF)
             {
-                *state = newState;
+                *state = StateEOF;
                 return 1;
             }
             else

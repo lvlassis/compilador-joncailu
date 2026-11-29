@@ -34,7 +34,6 @@ TokenType infer_token_from_initial_char(const char initial_char)
 {
     TokenType tokenType;
     switch (initial_char) {
-        case '$':
         case '\0':
         case EOF:
             tokenType = TokenEOF;
