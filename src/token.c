@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
 #include "include/token.h"
 
 
@@ -90,8 +91,21 @@ TokenType infer_token_from_initial_char(const char initial_char)
 }
 
 void token_print(const Token *t)
-{
-    printf("Lexema: %s | TokenNumber: %d\n", t->lexeme, t->type);
+{   
+    switch (t->lexeme[0])
+    {
+        case ' ':
+            printf("Lexema: [' '] | TokenNumber: %d\n", t->type);
+            break;
+        case '\t':
+            printf("Lexema: ['\\t'] | TokenNumber: %d\n", t->type);
+            break;
+        case '\n':
+            printf("Lexema: ['\\n'] | TokenNumber: %d\n", t->type);
+            break;
+        default:
+            printf("Lexema: [%s] | TokenNumber: %d\n", t->lexeme, t->type);
+    }
 }
 
 void free_token (Token *token)
