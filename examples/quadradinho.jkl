@@ -1,9 +1,11 @@
 programa quadradinho;
 
-inicio {
-    repetir {
-        andar();
-        andar();
-        direita();
-    }
+inicio
+
+repetir {
+    andar();
+    andar();
+    direita();
 }
+
+fim
