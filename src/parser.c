@@ -9,7 +9,7 @@ void parser_parse(CompilerContext *ctx) {
     do  {
         t = lexic_read_token(ctx);
         if (t.type != TokenEOF) {
-            if (t.type != TokenNULL); 
+            if (t.type != TokenNULL) 
                 token_print(&t);
             free_token(&t);
         }
