@@ -33,8 +33,9 @@ Token lexic_read_token(CompilerContext* ctx) {
     int lexemeLenght = auxCursor - cursor;
     if (state == Error)
     {
+        int error_position = ctx->current_pos;
         fprintf(stderr, "Lexic Error (l: %d, c: %d): Caracter not expected '%c'\n", 
-            ctx->row, ctx->column, value);
+            ctx->row, ctx->column, ctx->source_code[error_position]);
         finalToken = (Token) {TokenNULL, ""};
     }
     else

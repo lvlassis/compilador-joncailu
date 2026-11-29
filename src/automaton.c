@@ -115,16 +115,8 @@ int handle_state_transition(StateType *state, char caracter)
         case GenericBinop:
         case Markup:
         case Ign:
-            return 1;
-
         case Error:
-            if  (newState == Undefined && 
-                (tokenType != TokenID && tokenType != TokenInt))
-            {
-                return 0;
-            }
             return 1;
-
         default:
             fprintf(stderr, "Error: Non expected state reached -> %d\n", *state);
     }

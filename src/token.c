@@ -109,5 +109,6 @@ void token_print(const Token *t)
 
 void free_token (Token *token)
 {
-    free(token->lexeme);
+    if (token->type != TokenNULL)
+        free(token->lexeme);
 }
