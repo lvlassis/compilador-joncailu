@@ -1,6 +1,4 @@
 #include <stdio.h>
-#include <stdlib.h>
-#include <ctype.h>
 #include "include/token.h"
 #include "include/automaton.h"
 
@@ -66,6 +64,11 @@ int handle_state_transition(StateType *state, char caracter)
                         *state = Error;
                 }
             }
+            else if (newState == StateEOF)
+            {
+                *state = newState;
+                return 1;
+            }
             else
                 *state = newState;
             return 0;
@@ -123,4 +126,5 @@ int handle_state_transition(StateType *state, char caracter)
 
         default:
             fprintf(stderr, "Error: Non expected state reached -> %d\n", *state);
+    }
 }

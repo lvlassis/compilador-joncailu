@@ -30,37 +30,54 @@ Token lexic_read_token(CompilerContext* ctx) {
         tokenFound = handle_state_transition(&state, value);
     }
 
+    int lexemeLenght = auxCursor - cursor;
     if (state == Error)
     {
-        fprintf(stderr, "Lexic Error on line : \n");
+        fprintf(stderr, "Lexic Error (l: %d, c: %d): Caracter not expected '%c'\n", 
+            ctx->row, ctx->column, value);
         finalToken = (Token) {TokenNULL, ""};
     }
     else
     {
-        char *charCopy = (char *)malloc((auxCursor + 1) * sizeof(char));
-        if (charCopy == NULL) {
-            fprintf(stderr, "Erro de alocação de memória.\n");
-            finalToken = (Token) {TokenNULL, ""};
+        if (state != StateEOF)
+        {
+            char *lexemeCopy = (char *)malloc((lexemeLenght + 1) * sizeof(char));
+            if (lexemeCopy == NULL) {
+                fprintf(stderr, "Erro de alocação de memória.\n");
+                finalToken = (Token) {TokenNULL, ""};
+            }
+            else
+            {
+                strncpy(lexemeCopy, ctx->source_code + ctx->current_pos, lexemeLenght);
+                lexemeCopy[lexemeLenght] = '\0';
+
+                // Determina se o token realmente é um ID ou uma palavra reservada
+                if (tokenType == TokenID)
+                    tokenType = lookup_token(lexemeCopy);
+                
+                // Corrige a estimativa inicial, caso o lexema seja um '!='
+                // Por conta do token inicial, o token estimado é 'TokenUnop'
+                // quando na realidade é 'TokenBinop'
+                else if (tokenType == TokenUnop && state == GenericBinop)
+                    tokenType = TokenBinop;
+
+                finalToken = (Token) {tokenType, lexemeCopy};
+            }
+
+            // Atualiza número de linha e coluna
+            if (tokenType == TokenIgn && lexemeCopy[0] == '\n')
+            {
+                ctx->row += 1;
+                ctx->column = 0;
+            }
         }
         else
         {
-            strncpy(charCopy, ctx->source_code, auxCursor);
-            charCopy[auxCursor] = '\0';
-
-            // Determina se o token realmente é um ID ou uma palavra reservada
-            if (tokenType == TokenID)
-                tokenType = lookup_token(charCopy);
-            
-            // Corrige a estimativa inicial, caso o lexema seja um '!='
-            // Por conta do token inicial, o token estimado é 'TokenUnop'
-            // quando na realidade é 'TokenBinop'
-            else if (tokenType == TokenUnop && state == GenericBinop)
-                tokenType = TokenBinop;
-
-            finalToken = (Token) {tokenType, charCopy};
+            finalToken = (Token) {tokenType, (char*) EOF};
         }
     }
 
-    ctx->source_code += auxCursor;
+    ctx->current_pos = auxCursor;
+    ctx->column += lexemeLenght;
     return finalToken;
 }
