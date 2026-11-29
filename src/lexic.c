@@ -12,8 +12,13 @@ Token lexic_read_token(CompilerContext* ctx) {
     char value = ctx->source_code[cursor];   // Valor do cursor
 
     StateType state = Start;                // Estado do autômato
-    TokenType tokenType = TokenNULL;
 
+    // Estima token baseado no primeiro caractere
+    // A única imprecisão é quando este é '!'
+    // Neste caso, o token inicialmente é tido como 'TokenUnop'
+    // Mas caso haja um '=' logo em seguida, a classificação correta é 'TokenBinop'
+    // Isso é corrigido com o auxílio do estado terminal após a finalização do autômato
+    TokenType tokenType = infer_token_from_initial_char(value);
     Token finalToken;
 
     int tokenFound = 0;
@@ -42,8 +47,15 @@ Token lexic_read_token(CompilerContext* ctx) {
             strncpy(charCopy, ctx->source_code, auxCursor);
             charCopy[auxCursor] = '\0';
 
+            // Determina se o token realmente é um ID ou uma palavra reservada
             if (tokenType == TokenID)
                 tokenType = lookup_token(charCopy);
+            
+            // Corrige a estimativa inicial, caso o lexema seja um '!='
+            // Por conta do token inicial, o token estimado é 'TokenUnop'
+            // quando na realidade é 'TokenBinop'
+            else if (tokenType == TokenUnop && state == GenericBinop)
+                tokenType = TokenBinop;
 
             finalToken = (Token) {tokenType, charCopy};
         }
