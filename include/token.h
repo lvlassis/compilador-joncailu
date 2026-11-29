@@ -2,33 +2,31 @@
 #define TOKEN_DEFINITION
 
 #include <stddef.h>
-#include <automaton.h>
+#include "automaton.h"
 
 typedef enum 
 {
-    TokenProg,
-    TokenStart,
-    TokenRep,
-    TokenID,
-    TokenLParen,
-    TokenRParen,
-    TokenLBrack,
-    TokenRBrack,
-    TokenComma,
-    TokenIf,
-    TokenElse,
-    TokenSens,
-    TokenEnd,
-    TokenInt,
-    TokenBinop,
-    TokenUnop,
-    TokenEOF,
-    TokenFunc,
-    TokenReturn,
-    TokenSemicolon,
-    TokenIgn,
-    TokenComment,
-    TokenNULL
+    TokenProg,      // 0
+    TokenStart,     // 1
+    TokenRep,       // 2
+    TokenID,        // 3
+    TokenLParen,    // 4
+    TokenRParen,    // 5
+    TokenLBrack,    // 6
+    TokenRBrack,    // 7
+    TokenComma,     // 8
+    TokenIf,        // 9
+    TokenElse,      // 10
+    TokenSens,      // 11
+    TokenEnd,       // 12
+    TokenInt,       // 13
+    TokenBinop,     // 14
+    TokenUnop,      // 15
+    TokenEOF,       // 16
+    TokenSemicolon, // 17
+    TokenIgn,       // 18
+    TokenComment,   // 19
+    TokenNULL       // 20
 } TokenType;
 
 typedef struct
@@ -40,9 +38,7 @@ typedef struct
 typedef Token Keyword;
 
 static const Keyword KEYWORDS[] = {
-    {TokenReturn, "devolva"},
     {TokenEnd, "fim"},
-    {TokenFunc, "func"},
     {TokenStart, "inicio"},
     {TokenSens, "obstaculo"},
     {TokenProg, "programa"},
