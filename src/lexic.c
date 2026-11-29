@@ -10,39 +10,45 @@ Token lexic_read_token(CompilerContext* ctx) {
     int cursor = ctx->current_pos;          // Posição do cursor na string
     int auxCursor = cursor;
     char value = ctx->source_code[cursor];   // Valor do cursor
+
     StateType state = Start;                // Estado do autômato
     TokenType tokenType = TokenNULL;
 
-    int shift = 0;
+    Token finalToken;
 
-    for (int i = 0; tokenType == TokenNULL; i++)
+    int tokenFound = 0;
+    for (int i = 0; !tokenFound; i++)
     {
         auxCursor = cursor + i;
         value = ctx->source_code[auxCursor];
 
-        tokenType = handle_state_transition(&state, value);
-        if (state == Error)
+        tokenFound = handle_state_transition(&state, value);
+    }
+
+    if (state == Error)
+    {
+        fprintf(stderr, "Lexic Error on line : \n");
+        finalToken = (Token) {TokenNULL, ""};
+    }
+    else
+    {
+        char *charCopy = (char *)malloc((auxCursor + 1) * sizeof(char));
+        if (charCopy == NULL) {
+            fprintf(stderr, "Erro de alocação de memória.\n");
+            finalToken = (Token) {TokenNULL, ""};
+        }
+        else
         {
-            printf("Error!");
-            break;
+            strncpy(charCopy, ctx->source_code, auxCursor);
+            charCopy[auxCursor] = '\0';
+
+            if (tokenType == TokenID)
+                tokenType = lookup_token(charCopy);
+
+            finalToken = (Token) {tokenType, charCopy};
         }
     }
 
-    char *charCopy = (char *)malloc((auxCursor + 1) * sizeof(char));
-    
-    if (charCopy == NULL) {
-        printf("Erro de alocação de memória.\n");
-        return (Token) {TokenNULL, ""};
-    }
-
-    strncpy(charCopy, ctx->source_code, auxCursor);
-    charCopy[auxCursor] = '\0';
-    
     ctx->source_code += auxCursor;
-    if (tokenType == TokenID)
-    {
-        tokenType = lookup_token(charCopy);
-    }
-    Token t = {tokenType, charCopy};
-    return t;
+    return finalToken;
 }
