@@ -1,0 +1,3 @@
+SetOfItems closure(Item* item) {
+    
+}
