@@ -7,7 +7,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 file(GLOB_RECURSE SOURCES "src/*.c")
 
 add_executable(joncailu ${SOURCES})
-target_include_directories(joncailu PRIVATE ${CMAKE_SOURCE_DIR})
+target_include_directories(joncailu PRIVATE ${CMAKE_SOURCE_DIR}/include)
 
 set_target_properties(joncailu PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin
