@@ -47,29 +47,33 @@ TokenType infer_token_from_initial_char(const char initial_char)
         case ';':
             tokenType = TokenSemicolon;
             break;
-        case '(':
-            tokenType = TokenLParen;
-            break;
-        case ')':
-            tokenType = TokenRParen;
-            break;
-        case '+':
-        case '-':
-        case '/':
-        case '\%':
-        case '>':
-        case '<':
-        case '|':
-        case '&':
-        case '=':
-            tokenType = TokenBinop;
-            break;
-        case '!':
-            tokenType = TokenUnop;
-            break;
-        case ',':
-            tokenType = TokenComma;
-            break;
+        // TokenLParen e TokenRParen comentados: a gramatica nao usa parenteses.
+        // case '(':
+        //     tokenType = TokenLParen;
+        //     break;
+        // case ')':
+        //     tokenType = TokenRParen;
+        //     break;
+        // TokenBinop comentado: a gramatica nao define operadores binarios.
+        // case '+':
+        // case '-':
+        // case '/':
+        // case '\%':
+        // case '>':
+        // case '<':
+        // case '|':
+        // case '&':
+        // case '=':
+        //     tokenType = TokenBinop;
+        //     break;
+        // TokenUnop comentado: a gramatica nao define operador unario.
+        // case '!':
+        //     tokenType = TokenUnop;
+        //     break;
+        // TokenComma comentado: a gramatica nao usa virgula.
+        // case ',':
+        //     tokenType = TokenComma;
+        //     break;
         case '\n':
         case ' ':
         case '\t':

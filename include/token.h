@@ -4,29 +4,32 @@
 #include <stddef.h>
 #include "automaton.h"
 
-typedef enum 
+typedef enum
 {
     TokenProg,      // 0
     TokenStart,     // 1
     TokenRep,       // 2
     TokenID,        // 3
-    TokenLParen,    // 4
-    TokenRParen,    // 5
-    TokenLBrack,    // 6
-    TokenRBrack,    // 7
-    TokenComma,     // 8
-    TokenIf,        // 9
-    TokenElse,      // 10
-    TokenSens,      // 11
-    TokenEnd,       // 12
-    TokenInt,       // 13
-    TokenBinop,     // 14
-    TokenUnop,      // 15
-    TokenEOF,       // 16
-    TokenSemicolon, // 17
-    TokenIgn,       // 18
-    TokenComment,   // 19
-    TokenNULL       // 20
+    // TokenLParen e TokenRParen comentados: a gramatica nao usa parenteses.
+    // TokenLParen,
+    // TokenRParen,
+    TokenLBrack,    // 4
+    TokenRBrack,    // 5
+    // TokenComma comentado: a gramatica nao usa virgula.
+    // TokenComma,
+    TokenIf,        // 6
+    TokenElse,      // 7
+    TokenSens,      // 8
+    TokenEnd,       // 9
+    TokenInt,       // 10
+    // TokenBinop e TokenUnop comentados: a gramatica nao define operadores.
+    // TokenBinop,
+    // TokenUnop,
+    TokenEOF,       // 11
+    TokenSemicolon, // 12
+    TokenIgn,       // 13
+    TokenComment,   // 14
+    TokenNULL       // 15
 } TokenType;
 
 typedef struct
