@@ -1,4 +1,4 @@
-#include "include/compiler.h"
+#include "compiler.h"
 
 void init_compiler(CompilerContext *ct, FILE *file_pointer)
 {

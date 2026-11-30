@@ -1,5 +1,5 @@
-#include "include/parser.h"
-#include "include/compiler.h"
+#include "parser.h"
+#include "compiler.h"
 
 
 int main(int argc, char *argv[]) {
