@@ -5,26 +5,45 @@
 #include "include/token.h"
 
 
-static int compare_keywords(const void *word, const void *element)
-{
-    const char *searched_word = (const char *) word;
-    const Keyword *kw = (const Keyword*) element;
-    return strcmp(searched_word, kw->lexeme);
-}
-
 TokenType lookup_token(const char *lexeme)
 {
-    Keyword *match = bsearch(
-        lexeme,
-        KEYWORDS,
-        NUM_KEYWORDS,
-        sizeof(Keyword),
-        compare_keywords
-    );
-
-    if (match != NULL)
+    switch (lexeme[0])
     {
-        return match->type;
+        case 'p':
+            if (strcmp(lexeme, "programa") == 0) return TokenProg;
+            break;
+        case 'i':
+            if (strcmp(lexeme, "inicio") == 0) return TokenStart;
+            break;
+        case 'r':
+            if (strcmp(lexeme, "repetir") == 0) return TokenRep;
+            break;
+        case 's':
+            if (strcmp(lexeme, "se") == 0) return TokenIf;
+            if (strcmp(lexeme, "senao") == 0) return TokenElse;
+            if (strcmp(lexeme, "sujo") == 0) return TokenSens;
+            break;
+        case 'o':
+            if (strcmp(lexeme, "obstaculo") == 0) return TokenSens;
+            break;
+        case 'f':
+            if (strcmp(lexeme, "fim") == 0) return TokenEnd;
+            break;
+        case 'm':
+            if (strcmp(lexeme, "mover") == 0) return TokenMover;
+            break;
+        case 'd':
+            if (strcmp(lexeme, "direita") == 0) return TokenDireita;
+            break;
+        case 'e':
+            if (strcmp(lexeme, "esquerda") == 0) return TokenEsquerda;
+            break;
+        case 'l':
+            if (strcmp(lexeme, "limpar") == 0) return TokenLimpar;
+            break;
+        case 'v':
+            if (strcmp(lexeme, "voltar_base") == 0) return TokenVoltarBase;
+            break;
     }
 
     return TokenID;

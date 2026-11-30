@@ -2,28 +2,29 @@
 
 ## Tokens
 
-| Token            | Categoria          | Lexema(s) / Exemplo                      |
-|------------------|---------------------|-------------------------------------------|
-| `TokenProg`      | Palavra reservada   | `programa`                                |
-| `TokenStart`     | Palavra reservada   | `inicio`                                  |
-| `TokenEnd`       | Palavra reservada   | `fim`                                     |
-| `TokenRep`       | Palavra reservada   | `repetir`                                 |
-| `TokenIf`        | Palavra reservada   | `se`                                      |
-| `TokenElse`      | Palavra reservada   | `senao`                                   |
-| `TokenSens`      | Palavra reservada   | `sujo`, `obstaculo`                       |
-| `TokenID`        | Identificador       | nomes de programa e demais identificadores|
-| `TokenInt`       | Número              | sequência de dígitos, ex: `123`           |
-| `TokenLBrack`    | Delimitador         | `{`                                       |
-| `TokenRBrack`    | Delimitador         | `}`                                       |
-| `TokenSemicolon` | Delimitador         | `;`                                       |
-| `TokenIgn`       | Ignorado            | espaço, tabulação, quebra de linha        |
-| `TokenComment`   | Comentário          | `#` até o fim da linha                    |
-| `TokenEOF`       | Fim de arquivo      | -                                          |
-| `TokenNULL`      | Erro léxico         | caractere não reconhecido                 |
-
-> **Observação:** a gramática do professor é a base imutável da linguagem. Como ela não define parênteses, vírgula, operadores binários/unários nem operadores de comparação (`>`, `<`, `=`, `!=`, `>=`, `<=`), os tokens `TokenLParen`, `TokenRParen`, `TokenComma`, `TokenBinop` e `TokenUnop` foram removidos da tabela e comentados no código (`token.h`, `token.c`, `automaton.c`, `lexic.c`). Os caracteres correspondentes (`( ) , + - / % > < | & = !`) agora resultam em `TokenNULL` (erro léxico).
->
-> **Observação 2:** os terminais usados na gramática abaixo (`MOVER`, `DIREITA`, `ESQUERDA`, `LIMPAR`, `VOLTAR_BASE`, `NUMERO`, `PONTO_VIRGULA`, `ABRE_CHAVES`, `FECHA_CHAVES`) ainda não têm `TokenType` dedicado nem entrada em `KEYWORDS` — hoje seriam lidos como `TokenID`/`TokenInt`/delimitadores genéricos. É um ponto pendente de alinhamento entre a gramática e o léxico.
+| Token            | Categoria         | Lexema(s) / Exemplo                        |
+| ---------------- | ----------------- | ------------------------------------------ |
+| `TokenProg`      | Palavra reservada | `programa`                                 |
+| `TokenStart`     | Palavra reservada | `inicio`                                   |
+| `TokenEnd`       | Palavra reservada | `fim`                                      |
+| `TokenRep`       | Palavra reservada | `repetir`                                  |
+| `TokenIf`        | Palavra reservada | `se`                                       |
+| `TokenElse`      | Palavra reservada | `senao`                                    |
+| `TokenSens`      | Palavra reservada | `sujo`, `obstaculo`                        |
+| `TokenMover`     | Palavra reservada | `mover`                                    |
+| `TokenDireita`   | Palavra reservada | `direita`                                  |
+| `TokenEsquerda`  | Palavra reservada | `esquerda`                                 |
+| `TokenLimpar`    | Palavra reservada | `limpar`                                   |
+| `TokenVoltarBase`| Palavra reservada | `voltar_base`                              |
+| `TokenID`        | Identificador     | nomes de programa e demais identificadores |
+| `TokenInt`       | Número            | sequência de dígitos, ex: `123` (`NUMERO`) |
+| `TokenLBrack`    | Delimitador       | `{` (`ABRE_CHAVES`)                        |
+| `TokenRBrack`    | Delimitador       | `}` (`FECHA_CHAVES`)                       |
+| `TokenSemicolon` | Delimitador       | `;` (`PONTO_VIRGULA`)                      |
+| `TokenIgn`       | Ignorado          | espaço, tabulação, quebra de linha         |
+| `TokenComment`   | Comentário        | `#` até o fim da linha                     |
+| `TokenEOF`       | Fim de arquivo    | -                                          |
+| `TokenNULL`      | Erro léxico       | caractere não reconhecido                  |
 
 ## Gramática
 `programa` ->  
