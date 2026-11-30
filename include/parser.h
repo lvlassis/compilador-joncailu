@@ -1,7 +1,7 @@
 #ifndef PARSER_H
 #define PARSER_H
 
-#define NUM_STATES 38
+#define NUM_STATES 61
 
 #include "compiler.h"
 #include "lexic/token.h"
@@ -29,7 +29,7 @@ typedef struct {
     int rtn; // Número de tokens no lado direito da produção
 } Production;
 
-extern const Production rules[8];
+extern const Production rules[];
 extern const int gotoTable[NUM_STATES][NUM_NON_TERMINALS];
 extern const Action actionTable[NUM_STATES][NUM_TERMINALS];
 
