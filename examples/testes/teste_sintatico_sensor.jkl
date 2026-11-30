@@ -1,0 +1,22 @@
+programa failSensorSintatico
+inicio
+    repetir 16 { 
+        mover;
+        se 0 { # 0 = NUM e não sensor
+            limpar;
+        } senao {
+            se obstaculo {
+                direita;
+                se obstaculo {
+                    esquerda;
+                    esquerda;
+                    se obstaculo {
+                        esquerda;
+                    }
+                }
+            }
+        }
+
+    }
+    voltar_base;
+fim

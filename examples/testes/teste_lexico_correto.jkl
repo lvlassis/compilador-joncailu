@@ -1,0 +1,11 @@
+programa sucessLexico 
+inicio 
+    #Nesse caso todas os caracteres estão presentes no alfabeto
+    repetir 3 {
+        mover;
+        se sujo {
+            limpar; 
+        }
+    }
+    voltar_base;
+fim

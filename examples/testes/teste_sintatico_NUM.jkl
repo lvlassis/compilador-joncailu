@@ -1,0 +1,22 @@
+programa failNUMSintatico
+inicio
+    repetir nove { #Nesse caso nove é um ID e não um número
+        mover;
+        se sujo {
+            limpar;
+        } senao {
+            se obstaculo {
+                direita;
+                se obstaculo {
+                    esquerda;
+                    esquerda;
+                    se obstaculo {
+                        esquerda;
+                    }
+                }
+            }
+        }
+
+    }
+    voltar_base;
+fim

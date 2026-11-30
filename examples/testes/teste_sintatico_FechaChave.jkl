@@ -1,0 +1,22 @@
+programa failFechaChaveSintatico
+inicio
+    repetir 16 {
+        mover;
+        se sujo {
+            limpar;
+        } senao {
+            se obstaculo {
+                direita;
+                se obstaculo {
+                    esquerda;
+                    esquerda;
+                    se obstaculo {
+                        esquerda;
+                    }
+                }
+            }
+        #A chave é aberta mas não é fechada
+
+    }
+    voltar_base;
+fim

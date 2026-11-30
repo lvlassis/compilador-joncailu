@@ -1,0 +1,22 @@
+programa 1failSintatico #Nesse caso o lexico identifica um numero e um id. Programa NUM ID que dá erro
+inicio
+    repetir 16 {
+        mover;
+        se sujo {
+            limpar;
+        } senao {
+            se obstaculo {
+                direita;
+                se obstaculo {
+                    esquerda;
+                    esquerda;
+                    se obstaculo {
+                        esquerda;
+                    }
+                }
+            }
+        }
+
+    }
+    voltar_base;
+fim

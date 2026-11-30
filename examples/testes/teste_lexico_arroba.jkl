@@ -1,0 +1,10 @@
+programa failLexico 
+inicio 
+    repetir 3 {
+        mover;
+        se sujo {
+            limp@r; #@ não faz parte da nossa gramatica
+        }
+    }
+    voltar_base;
+fim
