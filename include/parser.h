@@ -56,7 +56,7 @@ const int gotoTable[NUM_STATES][NUM_NON_TERMINALS] =
     [32][NT_Command] = 23
 };
 
-const Action actionTable[NUM_STATES][NUM_TERMINALS] = 
+Action actionTable[NUM_STATES][NUM_TERMINALS] = 
 {
     [0][TokenProg] = {ACT_SHIFT, 2}, 
     [1][TokenEOF] = {ACT_ACCEPT, 999}, 
