@@ -32,15 +32,20 @@ Conforme definido no programa da disciplina, será atribuído a nota de 0,0 a 10
 de 45% (0,45) na nota total do trabalho de implementação (TI). 
 ## Critérios de Aceitação
 - [ ] Analisador sintático usando modelo Shift-Reduce com análise sintática ascendente LR(1)
-      Implementando lookahead com k=1
-- Documentar:
+      Implementando lookahead com k=1 ^5d49cc
+	- [[E02H04 - Implementar Análise Sintática]] 
+- Documentar: ^48bc51
+	- [[E02H02 - Documentar]] #Lucas 
 	- [ ] Definição da gramática estendida/aumentada 
 	- [ ] Enumerar as produções 
 	- [ ] Construção do autômato LR 
 	- [ ] Construção da tabela de análise 
 	- [ ] Realização da análise 
 - [ ] Validação de Programas escritos na linguagem ^2e8114
-- [ ] Apresentar mensagens de erro (léxico e sintático)
-- [ ] Traduzir o programa para python
-## Tarefas relacionadas
-- [ ] 
+	- [[E02H01 - Implementar automação de testes de programas]] #Caio 
+- [x] Apresentar mensagens de erro léxico
+- [ ] Apresentar mensagens de erro sintático ^55ca46
+	- [[E02H04 - Implementar Análise Sintática]]
+- [ ] Traduzir o programa para python ^56bfb0
+	- [[E02H03 - Implementar Análise Semântica]]
+	- [[E02H05 - Implementar Geração de Código]] 
