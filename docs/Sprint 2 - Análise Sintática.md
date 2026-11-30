@@ -6,8 +6,6 @@ kanban-plugin: board
 
 ## História
 
-- [ ] [[E02H01 - Implementar automação de testes de programas]]
-	#Lucas
 
 
 ## Aberta
@@ -18,6 +16,8 @@ kanban-plugin: board
 
 ## Em Andamento
 
+- [ ] [[E02H01 - Implementar automação de testes de programas]]
+	#Caio
 
 
 ## Implementado

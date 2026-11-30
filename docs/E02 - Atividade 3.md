@@ -33,14 +33,24 @@ de 45% (0,45) na nota total do trabalho de implementação (TI).
 ## Critérios de Aceitação
 - [ ] Analisador sintático usando modelo Shift-Reduce com análise sintática ascendente LR(1)
       Implementando lookahead com k=1
+	- Fazendo agora
 - Documentar:
 	- [ ] Definição da gramática estendida/aumentada 
-	- [ ] Enumerar as produções 
-	- [ ] Construção do autômato LR 
-	- [ ] Construção da tabela de análise 
-	- [ ] Realização da análise 
+		- Gramática do Professor
+		- Necessário formalizar
+		- [[Definição da Nossa Linguagem]]
+	- [ ] Enumerar as produções
+		- Gramática do Professor
+		- Necessário formalizar
+		- [[Definição da Nossa Linguagem]]
+	- [x] Construção do autômato LR
+		- Nosso Draw.io
+	- [x] Construção da tabela de análise 
+		- Nosso PDF da Tabela
+	- [ ] Realização da análise
 - [ ] Validação de Programas escritos na linguagem ^2e8114
-- [ ] Apresentar mensagens de erro (léxico e sintático)
+	- Caio tá cuidando
+- [x] Apresentar mensagens de erro léxico 
+	- Jonathas Implementou
+- [ ] Apresentar mensagens de erro sintático
 - [ ] Traduzir o programa para python
-## Tarefas relacionadas
-- [ ] 
