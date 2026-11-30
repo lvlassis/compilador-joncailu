@@ -17,11 +17,20 @@ int parser_parse(CompilerContext *ctx) {
         if (t.type == TokenNULL || t.type == TokenIgn)
             continue;
         action = actionTable[stack[sp]][t.type];
+        printf("Action: t[%d] v[%d] | \n", action.type, action.value);
+
+
+        if (t.type != TokenEOF) {
+            if (t.type != TokenNULL) 
+                token_print(&t);
+            free_token(&t);
+        }
 
         switch (action.type)
         {
             case ACT_SHIFT:
                 stack[++sp] = action.value;
+                //printf("stack: %d at sp %d\n", stack[sp], sp);
                 break;
             case ACT_REDUCE:
                 prod = rules[action.value];
@@ -33,11 +42,12 @@ int parser_parse(CompilerContext *ctx) {
             case ACT_ERROR:
                 printf("Tem erro aí, mano!");
         }
-        if (t.type != TokenEOF) {
-            if (t.type != TokenNULL) 
-                token_print(&t);
-            free_token(&t);
+        printf("Stack: ");
+        for(int i = 0; i <= sp; i++)
+        {
+            printf("| %d ", stack[i]);
         }
+        printf("\n\n");
     } while (t.type != TokenEOF);
     return 1;
 }

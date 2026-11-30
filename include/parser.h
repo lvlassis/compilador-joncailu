@@ -4,7 +4,7 @@
 #define NUM_STATES 38
 
 #include "compiler.h"
-#include "token.h"
+#include "lexic/token.h"
 
 #include <stdio.h>
 
