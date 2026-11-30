@@ -2,7 +2,6 @@
 #define TOKEN_DEFINITION
 
 #include <stddef.h>
-#include "automaton.h"
 
 typedef enum 
 {
@@ -17,17 +16,33 @@ typedef enum
     TokenComma,     // 8
     TokenIf,        // 9
     TokenElse,      // 10
-    TokenSens,      // 11
-    TokenEnd,       // 12
-    TokenInt,       // 13
-    TokenBinop,     // 14
-    TokenUnop,      // 15
-    TokenEOF,       // 16
-    TokenSemicolon, // 17
-    TokenIgn,       // 18
-    TokenComment,   // 19
-    TokenNULL       // 20
+    TokenSensSujo,  // 11
+    TokenSensObs,   // 12
+    TokenEnd,       // 13
+    TokenInt,       // 14
+    TokenEOF,       // 17
+    TokenSemicolon, // 18
+    TokenIgn,       // 19
+    TokenComment,   // 20
+    TokenMover,     // 22
+    TokenDireita,   // 23
+    TokenEsquerda,  // 24
+    TokenLimpar,    // 25
+    TokenVoltarBase,// 26
+    NUM_TERMINALS,   // 28
+    TokenNULL      // 27
 } TokenType;
+
+typedef enum {
+    NT_PreProgram,
+    NT_Program,
+    NT_CommandList,
+    NT_Command,
+    NT_Block,
+    NT_Sensor,
+    NUM_NON_TERMINALS
+} NonTerminal;
+
 
 typedef struct
 {
@@ -40,12 +55,12 @@ typedef Token Keyword;
 static const Keyword KEYWORDS[] = {
     {TokenEnd, "fim"},
     {TokenStart, "inicio"},
-    {TokenSens, "obstaculo"},
+    {TokenSensObs, "obstaculo"},
     {TokenProg, "programa"},
     {TokenRep, "repetir"},
     {TokenIf, "se"},
     {TokenElse, "senao"},
-    {TokenSens, "sujo"}
+    {TokenSensSujo, "sujo"}
 };
 
 static const size_t NUM_KEYWORDS = sizeof(KEYWORDS) / sizeof(KEYWORDS[0]);
