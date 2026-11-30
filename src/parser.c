@@ -1,6 +1,6 @@
 #include "include/parser.h"
-#include "include/lexic.h"
-#include "include/token.h"
+#include "include/lexic/lexic.h"
+#include "include/lexic/token.h"
 
 // Entrypoint
 // Função que chama repetidamente o analizado léxico para ler o próximo token

@@ -1,7 +1,7 @@
 #ifndef COMPILER_H
 #define COMPILER_H
 
-#include "double_buffer.h"
+#include "lexic/double_buffer.h"
 #include <stdio.h>
 
 // Contexto do Compilador

@@ -1,4 +1,4 @@
-#include "include/double_buffer.h"
+#include "include/lexic/double_buffer.h"
 
 
 void load_half(DoubleBuffer *db, int half)

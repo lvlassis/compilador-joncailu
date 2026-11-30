@@ -1,8 +1,6 @@
 #ifndef TOKEN_DEFINITION
 #define TOKEN_DEFINITION
 
-#include "automaton.h"
-
 typedef enum
 {
     TokenProg,      // 0

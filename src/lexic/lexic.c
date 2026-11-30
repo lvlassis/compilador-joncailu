@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-#include "include/lexic.h"
-#include "include/token.h"
-#include "include/automaton.h"
+#include "include/lexic/lexic.h"
+#include "include/lexic/token.h"
+#include "include/lexic/automaton.h"
 
 // Função que retorna o próximo token, consumindo parte da string
 Token lexic_read_token(CompilerContext* ctx) {

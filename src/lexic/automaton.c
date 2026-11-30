@@ -1,6 +1,6 @@
 #include <stdio.h>
-#include "include/token.h"
-#include "include/automaton.h"
+#include "include/lexic/token.h"
+#include "include/lexic/automaton.h"
 
 int handle_state_transition(StateType *state, char caracter)
 {
