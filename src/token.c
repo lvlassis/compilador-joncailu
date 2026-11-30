@@ -7,44 +7,19 @@
 
 TokenType lookup_token(const char *lexeme)
 {
-    switch (lexeme[0])
-    {
-        case 'p':
-            if (strcmp(lexeme, "programa") == 0) return TokenProg;
-            break;
-        case 'i':
-            if (strcmp(lexeme, "inicio") == 0) return TokenStart;
-            break;
-        case 'r':
-            if (strcmp(lexeme, "repetir") == 0) return TokenRep;
-            break;
-        case 's':
-            if (strcmp(lexeme, "se") == 0) return TokenIf;
-            if (strcmp(lexeme, "senao") == 0) return TokenElse;
-            if (strcmp(lexeme, "sujo") == 0) return TokenSens;
-            break;
-        case 'o':
-            if (strcmp(lexeme, "obstaculo") == 0) return TokenSens;
-            break;
-        case 'f':
-            if (strcmp(lexeme, "fim") == 0) return TokenEnd;
-            break;
-        case 'm':
-            if (strcmp(lexeme, "mover") == 0) return TokenMover;
-            break;
-        case 'd':
-            if (strcmp(lexeme, "direita") == 0) return TokenDireita;
-            break;
-        case 'e':
-            if (strcmp(lexeme, "esquerda") == 0) return TokenEsquerda;
-            break;
-        case 'l':
-            if (strcmp(lexeme, "limpar") == 0) return TokenLimpar;
-            break;
-        case 'v':
-            if (strcmp(lexeme, "voltar_base") == 0) return TokenVoltarBase;
-            break;
-    }
+    if (strcmp(lexeme, "programa") == 0) return TokenProg;
+    if (strcmp(lexeme, "inicio") == 0) return TokenStart;
+    if (strcmp(lexeme, "fim") == 0) return TokenEnd;
+    if (strcmp(lexeme, "repetir") == 0) return TokenRep;
+    if (strcmp(lexeme, "se") == 0) return TokenIf;
+    if (strcmp(lexeme, "senao") == 0) return TokenElse;
+    if (strcmp(lexeme, "sujo") == 0) return TokenSens;
+    if (strcmp(lexeme, "obstaculo") == 0) return TokenSens;
+    if (strcmp(lexeme, "mover") == 0) return TokenMover;
+    if (strcmp(lexeme, "direita") == 0) return TokenDireita;
+    if (strcmp(lexeme, "esquerda") == 0) return TokenEsquerda;
+    if (strcmp(lexeme, "limpar") == 0) return TokenLimpar;
+    if (strcmp(lexeme, "voltar_base") == 0) return TokenVoltarBase;
 
     return TokenID;
 }
