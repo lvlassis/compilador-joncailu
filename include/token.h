@@ -1,7 +1,6 @@
 #ifndef TOKEN_DEFINITION
 #define TOKEN_DEFINITION
 
-#include <stddef.h>
 #include "automaton.h"
 
 typedef enum
@@ -25,11 +24,16 @@ typedef enum
     // TokenBinop e TokenUnop comentados: a gramatica nao define operadores.
     // TokenBinop,
     // TokenUnop,
-    TokenEOF,       // 11
-    TokenSemicolon, // 12
-    TokenIgn,       // 13
-    TokenComment,   // 14
-    TokenNULL       // 15
+    TokenMover,      // 11
+    TokenDireita,    // 12
+    TokenEsquerda,   // 13
+    TokenLimpar,     // 14
+    TokenVoltarBase, // 15
+    TokenEOF,       // 16
+    TokenSemicolon, // 17
+    TokenIgn,       // 18
+    TokenComment,   // 19
+    TokenNULL       // 20
 } TokenType;
 
 typedef struct
@@ -37,21 +41,6 @@ typedef struct
     TokenType type;
     char *lexeme;
 } Token;
-
-typedef Token Keyword;
-
-static const Keyword KEYWORDS[] = {
-    {TokenEnd, "fim"},
-    {TokenStart, "inicio"},
-    {TokenSens, "obstaculo"},
-    {TokenProg, "programa"},
-    {TokenRep, "repetir"},
-    {TokenIf, "se"},
-    {TokenElse, "senao"},
-    {TokenSens, "sujo"}
-};
-
-static const size_t NUM_KEYWORDS = sizeof(KEYWORDS) / sizeof(KEYWORDS[0]);
 
 TokenType lookup_token(const char *lexeme);
 
