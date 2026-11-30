@@ -71,7 +71,7 @@ Token lexic_read_token(CompilerContext* ctx) {
         }
         else
         {
-            finalToken = (Token) {tokenType, (char*) EOF};
+            finalToken = (Token) {tokenType, ""};
         }
     }
 

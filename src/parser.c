@@ -12,35 +12,45 @@ int parser_parse(CompilerContext *ctx) {
     int sp = 0;
     stack[sp] = 0;
 
+    int reducing = 0;
     do  {
-        t = lexic_read_token(ctx);
-        if (t.type == TokenNULL || t.type == TokenIgn)
-            continue;
+        if (reducing)
+        {
+            reducing = 0;
+        }
+        else 
+        {
+            t = lexic_read_token(ctx);
+            if (t.type == TokenNULL || t.type == TokenIgn)
+                continue;
+        }
         action = actionTable[stack[sp]][t.type];
         printf("Action: t[%d] v[%d] | \n", action.type, action.value);
 
 
-        if (t.type != TokenEOF) {
-            if (t.type != TokenNULL) 
-                token_print(&t);
+        if (t.type != TokenNULL) 
+            token_print(&t);
+        if (action.type != ACT_REDUCE && action.type != ACT_ACCEPT)
             free_token(&t);
-        }
 
         switch (action.type)
         {
+            case ACT_REDUCE:
+                prod = rules[action.value];
+                sp -= prod.rtn;
+                stack[++sp] = gotoTable[stack[sp]][prod.nt];
+                reducing = 1;
+                break;
             case ACT_SHIFT:
                 stack[++sp] = action.value;
                 //printf("stack: %d at sp %d\n", stack[sp], sp);
                 break;
-            case ACT_REDUCE:
-                prod = rules[action.value];
-                sp -= prod.rtn;
-                stack[sp] = gotoTable[stack[sp]][prod.nt];
-                break;
             case ACT_ACCEPT:
+                printf("FUNCIONOU POOXAAAAA!");
                 return 0;
             case ACT_ERROR:
                 printf("Tem erro aí, mano!");
+                return 1;
         }
         printf("Stack: ");
         for(int i = 0; i <= sp; i++)
@@ -48,11 +58,11 @@ int parser_parse(CompilerContext *ctx) {
             printf("| %d ", stack[i]);
         }
         printf("\n\n");
-    } while (t.type != TokenEOF);
+    } while (action.type != ACT_ERROR);
     return 1;
 }
 
-const Production rules[8] = {
+const Production rules[] = {
     [0] = {NT_PreProgram,  1}, // Regra 0
     [1] = {NT_Program,     5}, // Regra 1
     [2] = {NT_CommandList, 2}, // Regra 2
@@ -60,158 +70,324 @@ const Production rules[8] = {
     [4] = {NT_Command,     3}, // Regra 8
     [5] = {NT_Command,     5}, // Regra 9
     [6] = {NT_Sensor,      1}, // Regra 10-11
-    [7] = {NT_Block,       3}  // Regra 12
+    [7] = {NT_Block,       3}, // Regra 12
+    [8] = {NT_CommandList, 0}
 };
 
-const int gotoTable[NUM_STATES][NUM_NON_TERMINALS] = 
-{
+const int gotoTable[NUM_STATES][NUM_NON_TERMINALS] = {
     [0][NT_Program] = 1,
-    [4][NT_CommandList] = 5, 
-    [4][NT_Command] = 7, 
-    [7][NT_CommandList] = 8, 
-    [7][NT_Command] = 7, 
-    [20][NT_Block] = 21, 
-    [22][NT_CommandList] = 25, 
-    [22][NT_Command] = 23, 
-    [23][NT_CommandList] = 24, 
-    [23][NT_Command] = 23, 
-    [27][NT_Sensor] = 28, 
-    [28][NT_Block] = 29, 
-    [30][NT_Block] = 31, 
-    [32][NT_CommandList] = 33, 
-    [32][NT_Command] = 23
+    [4][NT_CommandList] = 5,   [4][NT_Command] = 7,
+    [7][NT_CommandList] = 8,   [7][NT_Command] = 7,
+    [20][NT_Block] = 21,
+    [22][NT_CommandList] = 25, [22][NT_Command] = 23,
+    [23][NT_CommandList] = 24, [23][NT_Command] = 23,
+    [27][NT_Sensor] = 28,
+    [28][NT_Block] = 29,
+    [30][NT_Block] = 31,
+    [32][NT_CommandList] = 33, [32][NT_Command] = 23,
+    [48][NT_Block] = 50,
+    [49][NT_CommandList] = 56, [49][NT_Command] = 23,
+    [51][NT_Sensor] = 52,
+    [52][NT_Block] = 53,
+    [54][NT_Block] = 55,
+    [58][NT_CommandList] = 59, [58][NT_Command] = 23
 };
 
-const Action actionTable[NUM_STATES][NUM_TERMINALS] = 
-{
-    [0][TokenProg] = {ACT_SHIFT, 2}, 
-    [1][TokenEOF] = {ACT_ACCEPT, 999}, 
-    [2][TokenID] = {ACT_SHIFT, 3}, 
-    [3][TokenStart] = {ACT_SHIFT, 4}, 
-    [4][TokenMover] = {ACT_SHIFT, 9}, 
-    [4][TokenDireita] = {ACT_SHIFT, 11}, 
-    [4][TokenEsquerda] = {ACT_SHIFT, 13}, 
-    [4][TokenLimpar] = {ACT_SHIFT, 15}, 
-    [4][TokenVoltarBase] = {ACT_SHIFT, 17}, 
-    [4][TokenRep] = {ACT_SHIFT, 19}, 
-    [4][TokenIf] = {ACT_SHIFT, 27}, 
-    [5][TokenEnd] = {ACT_SHIFT, 6}, 
-    [6][TokenEOF] = {ACT_REDUCE, 1}, 
-    [7][TokenMover] = {ACT_SHIFT, 9}, 
-    [7][TokenDireita] = {ACT_SHIFT, 11}, 
-    [7][TokenEsquerda] = {ACT_SHIFT, 13}, 
-    [7][TokenEsquerda] = {ACT_SHIFT, 15}, 
-    [7][TokenVoltarBase] = {ACT_SHIFT, 17}, 
-    [7][TokenRep] = {ACT_SHIFT, 19}, 
-    [7][TokenIf] = {ACT_SHIFT, 27}, 
-    [8][TokenEnd]         = {ACT_REDUCE, 2},
-    [9][TokenSemicolon] = {ACT_SHIFT, 10}, 
-    [10][TokenMover]      = {ACT_REDUCE, 3},
-    [10][TokenDireita]    = {ACT_REDUCE, 3},
-    [10][TokenEsquerda]   = {ACT_REDUCE, 3},
-    [10][TokenLimpar]     = {ACT_REDUCE, 3},
+const Action actionTable[NUM_STATES][NUM_TERMINALS] = {
+    [0][TokenProg] = {ACT_SHIFT, 2},
+    [1][TokenEOF] = {ACT_ACCEPT, 0},
+    [2][TokenID] = {ACT_SHIFT, 3},
+    [3][TokenStart] = {ACT_SHIFT, 4},
+
+    [4][TokenMover] = {ACT_SHIFT, 9},
+    [4][TokenDireita] = {ACT_SHIFT, 11},
+    [4][TokenEsquerda] = {ACT_SHIFT, 13},
+    [4][TokenLimpar] = {ACT_SHIFT, 15},
+    [4][TokenVoltarBase] = {ACT_SHIFT, 17},
+    [4][TokenRep] = {ACT_SHIFT, 19},
+    [4][TokenIf] = {ACT_SHIFT, 27},
+    [4][TokenEnd] = {ACT_REDUCE, 8},
+
+    [5][TokenEnd] = {ACT_SHIFT, 6},
+    [6][TokenEOF] = {ACT_REDUCE, 1},
+
+    [7][TokenMover] = {ACT_SHIFT, 9},
+    [7][TokenDireita] = {ACT_SHIFT, 11},
+    [7][TokenEsquerda] = {ACT_SHIFT, 13},
+    [7][TokenLimpar] = {ACT_SHIFT, 15},
+    [7][TokenVoltarBase] = {ACT_SHIFT, 17},
+    [7][TokenRep] = {ACT_SHIFT, 19},
+    [7][TokenIf] = {ACT_SHIFT, 27},
+    [7][TokenEnd] = {ACT_REDUCE, 8},
+
+    [8][TokenEnd] = {ACT_REDUCE, 2},
+
+    [9][TokenSemicolon] = {ACT_SHIFT, 10},
+    [10][TokenEnd] = {ACT_REDUCE, 3},
+    [10][TokenMover] = {ACT_REDUCE, 3},
+    [10][TokenDireita] = {ACT_REDUCE, 3},
+    [10][TokenEsquerda] = {ACT_REDUCE, 3},
+    [10][TokenLimpar] = {ACT_REDUCE, 3},
     [10][TokenVoltarBase] = {ACT_REDUCE, 3},
-    [10][TokenRep]        = {ACT_REDUCE, 3},
-    [10][TokenIf]         = {ACT_REDUCE, 3},
-    [11][TokenSemicolon] = {ACT_SHIFT, 12}, 
-    [12][TokenMover]      = {ACT_REDUCE, 3},
-    [12][TokenDireita]    = {ACT_REDUCE, 3},
-    [12][TokenEsquerda]   = {ACT_REDUCE, 3},
-    [12][TokenLimpar]     = {ACT_REDUCE, 3},
+    [10][TokenRep] = {ACT_REDUCE, 3},
+    [10][TokenIf] = {ACT_REDUCE, 3},
+
+    [11][TokenSemicolon] = {ACT_SHIFT, 12},
+    [12][TokenEnd] = {ACT_REDUCE, 3},
+    [12][TokenMover] = {ACT_REDUCE, 3},
+    [12][TokenDireita] = {ACT_REDUCE, 3},
+    [12][TokenEsquerda] = {ACT_REDUCE, 3},
+    [12][TokenLimpar] = {ACT_REDUCE, 3},
     [12][TokenVoltarBase] = {ACT_REDUCE, 3},
-    [12][TokenRep]        = {ACT_REDUCE, 3},
-    [12][TokenIf]         = {ACT_REDUCE, 3},
-    [13][TokenSemicolon] = {ACT_SHIFT, 14}, 
-    [14][TokenMover]      = {ACT_REDUCE, 3},
-    [14][TokenDireita]    = {ACT_REDUCE, 3},
-    [14][TokenEsquerda]   = {ACT_REDUCE, 3},
-    [14][TokenLimpar]     = {ACT_REDUCE, 3},
+    [12][TokenRep] = {ACT_REDUCE, 3},
+    [12][TokenIf] = {ACT_REDUCE, 3},
+
+    [13][TokenSemicolon] = {ACT_SHIFT, 14},
+    [14][TokenEnd] = {ACT_REDUCE, 3},
+    [14][TokenMover] = {ACT_REDUCE, 3},
+    [14][TokenDireita] = {ACT_REDUCE, 3},
+    [14][TokenEsquerda] = {ACT_REDUCE, 3},
+    [14][TokenLimpar] = {ACT_REDUCE, 3},
     [14][TokenVoltarBase] = {ACT_REDUCE, 3},
-    [14][TokenRep]        = {ACT_REDUCE, 3},
-    [14][TokenIf]         = {ACT_REDUCE, 3},
-    [15][TokenSemicolon] = {ACT_SHIFT, 16}, 
-    [16][TokenMover]      = {ACT_REDUCE, 3},
-    [16][TokenDireita]    = {ACT_REDUCE, 3},
-    [16][TokenEsquerda]   = {ACT_REDUCE, 3},
-    [16][TokenLimpar]     = {ACT_REDUCE, 3},
+    [14][TokenRep] = {ACT_REDUCE, 3},
+    [14][TokenIf] = {ACT_REDUCE, 3},
+
+    [15][TokenSemicolon] = {ACT_SHIFT, 16},
+    [16][TokenEnd] = {ACT_REDUCE, 3},
+    [16][TokenMover] = {ACT_REDUCE, 3},
+    [16][TokenDireita] = {ACT_REDUCE, 3},
+    [16][TokenEsquerda] = {ACT_REDUCE, 3},
+    [16][TokenLimpar] = {ACT_REDUCE, 3},
     [16][TokenVoltarBase] = {ACT_REDUCE, 3},
-    [16][TokenRep]        = {ACT_REDUCE, 3},
-    [16][TokenIf]         = {ACT_REDUCE, 3}, 
-    [17][TokenSemicolon] = {ACT_SHIFT, 18}, 
-    [18][TokenMover]      = {ACT_REDUCE, 3},
-    [18][TokenDireita]    = {ACT_REDUCE, 3},
-    [18][TokenEsquerda]   = {ACT_REDUCE, 3},
-    [18][TokenLimpar]     = {ACT_REDUCE, 3},
+    [16][TokenRep] = {ACT_REDUCE, 3},
+    [16][TokenIf] = {ACT_REDUCE, 3},
+
+    [17][TokenSemicolon] = {ACT_SHIFT, 18},
+    [18][TokenEnd] = {ACT_REDUCE, 3},
+    [18][TokenMover] = {ACT_REDUCE, 3},
+    [18][TokenDireita] = {ACT_REDUCE, 3},
+    [18][TokenEsquerda] = {ACT_REDUCE, 3},
+    [18][TokenLimpar] = {ACT_REDUCE, 3},
     [18][TokenVoltarBase] = {ACT_REDUCE, 3},
-    [18][TokenRep]        = {ACT_REDUCE, 3},
-    [18][TokenIf]         = {ACT_REDUCE, 3}, 
-    [19][TokenInt] = {ACT_SHIFT, 20}, 
-    [20][TokenLBrack] = {ACT_SHIFT, 22}, 
-    [21][TokenMover]      = {ACT_REDUCE, 4},
-    [21][TokenDireita]    = {ACT_REDUCE, 4},
-    [21][TokenEsquerda]   = {ACT_REDUCE, 4},
-    [21][TokenLimpar]     = {ACT_REDUCE, 4},
+    [18][TokenRep] = {ACT_REDUCE, 3},
+    [18][TokenIf] = {ACT_REDUCE, 3},
+
+    [19][TokenInt] = {ACT_SHIFT, 20},
+    [20][TokenLBrack] = {ACT_SHIFT, 22},
+
+    [21][TokenEnd] = {ACT_REDUCE, 4},
+    [21][TokenMover] = {ACT_REDUCE, 4},
+    [21][TokenDireita] = {ACT_REDUCE, 4},
+    [21][TokenEsquerda] = {ACT_REDUCE, 4},
+    [21][TokenLimpar] = {ACT_REDUCE, 4},
     [21][TokenVoltarBase] = {ACT_REDUCE, 4},
-    [21][TokenRep]        = {ACT_REDUCE, 4},
-    [21][TokenIf]         = {ACT_REDUCE, 4},
-    [22][TokenMover] = {ACT_SHIFT, 9}, 
-    [22][TokenDireita] = {ACT_SHIFT, 11}, 
-    [22][TokenEsquerda] = {ACT_SHIFT, 13}, 
-    [22][TokenLimpar] = {ACT_SHIFT, 15}, 
-    [22][TokenVoltarBase] = {ACT_SHIFT, 17}, 
-    [22][TokenRep] = {ACT_SHIFT, 19}, 
-    [22][TokenIf] = {ACT_SHIFT, 27}, 
-    [23][TokenMover] = {ACT_SHIFT, 9}, 
-    [23][TokenMover] = {ACT_SHIFT, 11}, 
-    [23][TokenEsquerda] = {ACT_SHIFT, 13}, 
-    [23][TokenLimpar] = {ACT_SHIFT, 15}, 
-    [23][TokenVoltarBase] = {ACT_SHIFT, 17}, 
-    [23][TokenRep] = {ACT_SHIFT, 19}, 
-    [23][TokenIf] = {ACT_SHIFT, 27}, 
-    [24][TokenRBrack]     = {ACT_REDUCE, 2},
-    [25][TokenRBrack] = {ACT_SHIFT, 26}, 
-    [26][TokenMover]      = {ACT_REDUCE, 7},
-    [26][TokenDireita]    = {ACT_REDUCE, 7},
-    [26][TokenEsquerda]   = {ACT_REDUCE, 7},
-    [26][TokenLimpar]     = {ACT_REDUCE, 7},
+    [21][TokenRep] = {ACT_REDUCE, 4},
+    [21][TokenIf] = {ACT_REDUCE, 4},
+
+    [22][TokenMover] = {ACT_SHIFT, 37},
+    [22][TokenDireita] = {ACT_SHIFT, 39},
+    [22][TokenEsquerda] = {ACT_SHIFT, 41},
+    [22][TokenLimpar] = {ACT_SHIFT, 43},
+    [22][TokenVoltarBase] = {ACT_SHIFT, 45},
+    [22][TokenRep] = {ACT_SHIFT, 47},
+    [22][TokenIf] = {ACT_SHIFT, 51},
+    [22][TokenRBrack] = {ACT_REDUCE, 8},
+
+    [23][TokenMover] = {ACT_SHIFT, 37},
+    [23][TokenDireita] = {ACT_SHIFT, 39},
+    [23][TokenEsquerda] = {ACT_SHIFT, 41},
+    [23][TokenLimpar] = {ACT_SHIFT, 43},
+    [23][TokenVoltarBase] = {ACT_SHIFT, 45},
+    [23][TokenRep] = {ACT_SHIFT, 47},
+    [23][TokenIf] = {ACT_SHIFT, 51},
+    [23][TokenRBrack] = {ACT_REDUCE, 8},
+
+    [24][TokenRBrack] = {ACT_REDUCE, 2},
+    [25][TokenRBrack] = {ACT_SHIFT, 26},
+
+    [26][TokenEnd] = {ACT_REDUCE, 7},
+    [26][TokenMover] = {ACT_REDUCE, 7},
+    [26][TokenDireita] = {ACT_REDUCE, 7},
+    [26][TokenEsquerda] = {ACT_REDUCE, 7},
+    [26][TokenLimpar] = {ACT_REDUCE, 7},
     [26][TokenVoltarBase] = {ACT_REDUCE, 7},
-    [26][TokenRep]        = {ACT_REDUCE, 7},
-    [26][TokenIf]         = {ACT_REDUCE, 7}, 
-    [27][TokenSensSujo] = {ACT_SHIFT, 35}, 
-    [27][TokenSensObs] = {ACT_SHIFT, 36}, 
-    [28][TokenLBrack] = {ACT_SHIFT, 32}, 
-    [29][TokenElse] = {ACT_SHIFT, 30}, 
-    [29][TokenMover]      = {ACT_REDUCE, 4},
-    [29][TokenDireita]    = {ACT_REDUCE, 4},
-    [29][TokenEsquerda]   = {ACT_REDUCE, 4},
-    [29][TokenLimpar]     = {ACT_REDUCE, 4},
+    [26][TokenRep] = {ACT_REDUCE, 7},
+    [26][TokenIf] = {ACT_REDUCE, 7},
+
+    [27][TokenSensSujo] = {ACT_SHIFT, 35},
+    [27][TokenSensObs] = {ACT_SHIFT, 36},
+    [28][TokenLBrack] = {ACT_SHIFT, 32},
+
+    [29][TokenEnd] = {ACT_REDUCE, 3},
+    [29][TokenMover] = {ACT_REDUCE, 4},
+    [29][TokenDireita] = {ACT_REDUCE, 4},
+    [29][TokenEsquerda] = {ACT_REDUCE, 4},
+    [29][TokenLimpar] = {ACT_REDUCE, 4},
     [29][TokenVoltarBase] = {ACT_REDUCE, 4},
-    [29][TokenRep]        = {ACT_REDUCE, 4},
-    [29][TokenIf]         = {ACT_REDUCE, 4}, 
-    [30][TokenLBrack] = {ACT_SHIFT, 22}, 
-    [31][TokenMover]      = {ACT_REDUCE, 5},
-    [31][TokenDireita]    = {ACT_REDUCE, 5},
-    [31][TokenEsquerda]   = {ACT_REDUCE, 5},
-    [31][TokenLimpar]     = {ACT_REDUCE, 5},
+    [29][TokenRep] = {ACT_REDUCE, 4},
+    [29][TokenIf] = {ACT_REDUCE, 4},
+    [29][TokenElse] = {ACT_SHIFT, 30},
+
+    [30][TokenLBrack] = {ACT_SHIFT, 22},
+
+    [31][TokenEnd] = {ACT_REDUCE, 5},
+    [31][TokenMover] = {ACT_REDUCE, 5},
+    [31][TokenDireita] = {ACT_REDUCE, 5},
+    [31][TokenEsquerda] = {ACT_REDUCE, 5},
+    [31][TokenLimpar] = {ACT_REDUCE, 5},
     [31][TokenVoltarBase] = {ACT_REDUCE, 5},
-    [31][TokenRep]        = {ACT_REDUCE, 5},
-    [31][TokenIf]         = {ACT_REDUCE, 5},
-    [32][TokenMover] = {ACT_SHIFT, 9}, 
-    [32][TokenDireita] = {ACT_SHIFT, 11}, 
-    [32][TokenEsquerda] = {ACT_SHIFT, 13}, 
-    [32][TokenLimpar] = {ACT_SHIFT, 15}, 
-    [32][TokenVoltarBase] = {ACT_SHIFT, 17}, 
-    [32][TokenRep] = {ACT_SHIFT, 19}, 
-    [32][TokenIf] = {ACT_SHIFT, 27}, 
-    [33][TokenRBrack] = {ACT_SHIFT, 34}, 
-    [34][TokenMover]      = {ACT_REDUCE, 7},
-    [34][TokenDireita]    = {ACT_REDUCE, 7},
-    [34][TokenEsquerda]   = {ACT_REDUCE, 7},
-    [34][TokenLimpar]     = {ACT_REDUCE, 7},
+    [31][TokenRep] = {ACT_REDUCE, 5},
+    [31][TokenIf] = {ACT_REDUCE, 5},
+
+    [32][TokenMover] = {ACT_SHIFT, 37},
+    [32][TokenDireita] = {ACT_SHIFT, 39},
+    [32][TokenEsquerda] = {ACT_SHIFT, 41},
+    [32][TokenLimpar] = {ACT_SHIFT, 43},
+    [32][TokenVoltarBase] = {ACT_SHIFT, 45},
+    [32][TokenRep] = {ACT_SHIFT, 47},
+    [32][TokenIf] = {ACT_SHIFT, 51},
+    [32][TokenRBrack] = {ACT_REDUCE, 8},
+
+    [33][TokenRBrack] = {ACT_SHIFT, 34},
+
+    [34][TokenEnd] = {ACT_REDUCE, 7},
+    [34][TokenMover] = {ACT_REDUCE, 7},
+    [34][TokenDireita] = {ACT_REDUCE, 7},
+    [34][TokenEsquerda] = {ACT_REDUCE, 7},
+    [34][TokenLimpar] = {ACT_REDUCE, 7},
     [34][TokenVoltarBase] = {ACT_REDUCE, 7},
-    [34][TokenRep]        = {ACT_REDUCE, 7},
-    [34][TokenIf]         = {ACT_REDUCE, 7},
-    [34][TokenElse]       = {ACT_REDUCE, 7}, 
-    [35][TokenLBrack]     = {ACT_REDUCE, 6},
-    [36][TokenLBrack]     = {ACT_REDUCE, 6},
+    [34][TokenRep] = {ACT_REDUCE, 7},
+    [34][TokenIf] = {ACT_REDUCE, 7},
+    [34][TokenElse] = {ACT_REDUCE, 7},
+
+    [35][TokenLBrack] = {ACT_REDUCE, 6},
+    [36][TokenLBrack] = {ACT_REDUCE, 6},
+
+    [37][TokenSemicolon] = {ACT_SHIFT, 38},
+    [38][TokenMover] = {ACT_REDUCE, 3},
+    [38][TokenDireita] = {ACT_REDUCE, 3},
+    [38][TokenEsquerda] = {ACT_REDUCE, 3},
+    [38][TokenLimpar] = {ACT_REDUCE, 3},
+    [38][TokenVoltarBase] = {ACT_REDUCE, 3},
+    [38][TokenRep] = {ACT_REDUCE, 3},
+    [38][TokenIf] = {ACT_REDUCE, 3},
+    [38][TokenRBrack] = {ACT_REDUCE, 3},
+
+    [39][TokenSemicolon] = {ACT_SHIFT, 40},
+    [40][TokenMover] = {ACT_REDUCE, 3},
+    [40][TokenDireita] = {ACT_REDUCE, 3},
+    [40][TokenEsquerda] = {ACT_REDUCE, 3},
+    [40][TokenLimpar] = {ACT_REDUCE, 3},
+    [40][TokenVoltarBase] = {ACT_REDUCE, 3},
+    [40][TokenRep] = {ACT_REDUCE, 3},
+    [40][TokenIf] = {ACT_REDUCE, 3},
+    [40][TokenRBrack] = {ACT_REDUCE, 3},
+
+    [41][TokenSemicolon] = {ACT_SHIFT, 42},
+    [42][TokenMover] = {ACT_REDUCE, 3},
+    [42][TokenDireita] = {ACT_REDUCE, 3},
+    [42][TokenEsquerda] = {ACT_REDUCE, 3},
+    [42][TokenLimpar] = {ACT_REDUCE, 3},
+    [42][TokenVoltarBase] = {ACT_REDUCE, 3},
+    [42][TokenRep] = {ACT_REDUCE, 3},
+    [42][TokenIf] = {ACT_REDUCE, 3},
+    [42][TokenRBrack] = {ACT_REDUCE, 3},
+
+    [43][TokenSemicolon] = {ACT_SHIFT, 44},
+    [44][TokenMover] = {ACT_REDUCE, 3},
+    [44][TokenDireita] = {ACT_REDUCE, 3},
+    [44][TokenEsquerda] = {ACT_REDUCE, 3},
+    [44][TokenLimpar] = {ACT_REDUCE, 3},
+    [44][TokenVoltarBase] = {ACT_REDUCE, 3},
+    [44][TokenRep] = {ACT_REDUCE, 3},
+    [44][TokenIf] = {ACT_REDUCE, 3},
+    [44][TokenRBrack] = {ACT_REDUCE, 3},
+
+    [45][TokenSemicolon] = {ACT_SHIFT, 46},
+    [46][TokenMover] = {ACT_REDUCE, 3},
+    [46][TokenDireita] = {ACT_REDUCE, 3},
+    [46][TokenEsquerda] = {ACT_REDUCE, 3},
+    [46][TokenLimpar] = {ACT_REDUCE, 3},
+    [46][TokenVoltarBase] = {ACT_REDUCE, 3},
+    [46][TokenRep] = {ACT_REDUCE, 3},
+    [46][TokenIf] = {ACT_REDUCE, 3},
+    [46][TokenRBrack] = {ACT_REDUCE, 3},
+
+    [47][TokenInt] = {ACT_SHIFT, 48},
+    [48][TokenLBrack] = {ACT_SHIFT, 49},
+
+    [49][TokenMover] = {ACT_SHIFT, 37},
+    [49][TokenDireita] = {ACT_SHIFT, 39},
+    [49][TokenEsquerda] = {ACT_SHIFT, 41},
+    [49][TokenLimpar] = {ACT_SHIFT, 43},
+    [49][TokenVoltarBase] = {ACT_SHIFT, 45},
+    [49][TokenRep] = {ACT_SHIFT, 47},
+    [49][TokenIf] = {ACT_SHIFT, 51},
+    [49][TokenRBrack] = {ACT_REDUCE, 8},
+
+    [50][TokenMover] = {ACT_REDUCE, 4},
+    [50][TokenDireita] = {ACT_REDUCE, 4},
+    [50][TokenEsquerda] = {ACT_REDUCE, 4},
+    [50][TokenLimpar] = {ACT_REDUCE, 4},
+    [50][TokenVoltarBase] = {ACT_REDUCE, 4},
+    [50][TokenRep] = {ACT_REDUCE, 4},
+    [50][TokenIf] = {ACT_REDUCE, 4},
+    [50][TokenRBrack] = {ACT_REDUCE, 4},
+
+    [51][TokenSensSujo] = {ACT_SHIFT, 35},
+    [51][TokenSensObs] = {ACT_SHIFT, 36},
+    [52][TokenLBrack] = {ACT_SHIFT, 58},
+
+    [53][TokenMover] = {ACT_REDUCE, 4},
+    [53][TokenDireita] = {ACT_REDUCE, 4},
+    [53][TokenEsquerda] = {ACT_REDUCE, 4},
+    [53][TokenLimpar] = {ACT_REDUCE, 4},
+    [53][TokenVoltarBase] = {ACT_REDUCE, 4},
+    [53][TokenRep] = {ACT_REDUCE, 4},
+    [53][TokenIf] = {ACT_REDUCE, 4},
+    [53][TokenElse] = {ACT_SHIFT, 54},
+    [53][TokenRBrack] = {ACT_REDUCE, 4},
+
+    [54][TokenLBrack] = {ACT_SHIFT, 49},
+
+    [55][TokenMover] = {ACT_REDUCE, 5},
+    [55][TokenDireita] = {ACT_REDUCE, 5},
+    [55][TokenEsquerda] = {ACT_REDUCE, 5},
+    [55][TokenLimpar] = {ACT_REDUCE, 5},
+    [55][TokenVoltarBase] = {ACT_REDUCE, 5},
+    [55][TokenRep] = {ACT_REDUCE, 5},
+    [55][TokenIf] = {ACT_REDUCE, 5},
+    [55][TokenRBrack] = {ACT_REDUCE, 5},
+
+    [56][TokenRBrack] = {ACT_SHIFT, 57},
+
+    [57][TokenMover] = {ACT_REDUCE, 7},
+    [57][TokenDireita] = {ACT_REDUCE, 7},
+    [57][TokenEsquerda] = {ACT_REDUCE, 7},
+    [57][TokenLimpar] = {ACT_REDUCE, 7},
+    [57][TokenVoltarBase] = {ACT_REDUCE, 7},
+    [57][TokenRep] = {ACT_REDUCE, 7},
+    [57][TokenIf] = {ACT_REDUCE, 7},
+    [57][TokenRBrack] = {ACT_REDUCE, 7},
+
+    [58][TokenMover] = {ACT_SHIFT, 37},
+    [58][TokenDireita] = {ACT_SHIFT, 39},
+    [58][TokenEsquerda] = {ACT_SHIFT, 41},
+    [58][TokenLimpar] = {ACT_SHIFT, 43},
+    [58][TokenVoltarBase] = {ACT_SHIFT, 45},
+    [58][TokenRep] = {ACT_SHIFT, 47},
+    [58][TokenIf] = {ACT_SHIFT, 51},
+    [58][TokenRBrack] = {ACT_REDUCE, 8},
+
+    [59][TokenRBrack] = {ACT_SHIFT, 60},
+
+    [60][TokenMover] = {ACT_REDUCE, 7},
+    [60][TokenDireita] = {ACT_REDUCE, 7},
+    [60][TokenEsquerda] = {ACT_REDUCE, 7},
+    [60][TokenLimpar] = {ACT_REDUCE, 7},
+    [60][TokenVoltarBase] = {ACT_REDUCE, 7},
+    [60][TokenRep] = {ACT_REDUCE, 7},
+    [60][TokenIf] = {ACT_REDUCE, 7},
+    [60][TokenElse] = {ACT_REDUCE, 7},
+    [60][TokenRBrack] = {ACT_REDUCE, 7}
 };
