@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
-#include "include/token.h"
+#include "include/lexic/token.h"
 
 
 TokenType lookup_token(const char *lexeme)
