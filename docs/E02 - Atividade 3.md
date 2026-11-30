@@ -37,10 +37,18 @@ de 45% (0,45) na nota total do trabalho de implementação (TI).
 - Documentar: ^48bc51
 	- [[E02H02 - Documentar]] #Lucas 
 	- [ ] Definição da gramática estendida/aumentada 
-	- [ ] Enumerar as produções 
-	- [ ] Construção do autômato LR 
-	- [ ] Construção da tabela de análise 
-	- [ ] Realização da análise 
+		- Gramática do Professor
+		- Necessário formalizar
+		- [[Definição da Nossa Linguagem]]
+	- [ ] Enumerar as produções
+		- Gramática do Professor
+		- Necessário formalizar
+		- [[Definição da Nossa Linguagem]]
+	- [x] Construção do autômato LR
+		- Nosso Draw.io
+	- [x] Construção da tabela de análise 
+		- Nosso PDF da Tabela
+	- [ ] Realização da análise
 - [ ] Validação de Programas escritos na linguagem ^2e8114
 	- [[E02H01 - Implementar automação de testes de programas]] #Caio 
 - [x] Apresentar mensagens de erro léxico
