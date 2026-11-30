@@ -5,21 +5,27 @@
 #include "lexic/token.h"
 
 
+static int compare_keywords(const void *word, const void *element)
+{
+    const char *searched_word = (const char *) word;
+    const Keyword *kw = (const Keyword*) element;
+    return strcmp(searched_word, kw->lexeme);
+}
+
 TokenType lookup_token(const char *lexeme)
 {
-    if (strcmp(lexeme, "programa") == 0) return TokenProg;
-    if (strcmp(lexeme, "inicio") == 0) return TokenStart;
-    if (strcmp(lexeme, "fim") == 0) return TokenEnd;
-    if (strcmp(lexeme, "repetir") == 0) return TokenRep;
-    if (strcmp(lexeme, "se") == 0) return TokenIf;
-    if (strcmp(lexeme, "senao") == 0) return TokenElse;
-    if (strcmp(lexeme, "sujo") == 0) return TokenSens;
-    if (strcmp(lexeme, "obstaculo") == 0) return TokenSens;
-    if (strcmp(lexeme, "mover") == 0) return TokenMover;
-    if (strcmp(lexeme, "direita") == 0) return TokenDireita;
-    if (strcmp(lexeme, "esquerda") == 0) return TokenEsquerda;
-    if (strcmp(lexeme, "limpar") == 0) return TokenLimpar;
-    if (strcmp(lexeme, "voltar_base") == 0) return TokenVoltarBase;
+    Keyword *match = bsearch(
+        lexeme,
+        KEYWORDS,
+        NUM_KEYWORDS,
+        sizeof(Keyword),
+        compare_keywords
+    );
+
+    if (match != NULL)
+    {
+        return match->type;
+    }
 
     return TokenID;
 }
@@ -41,14 +47,12 @@ TokenType infer_token_from_initial_char(const char initial_char)
         case ';':
             tokenType = TokenSemicolon;
             break;
-        // TokenLParen e TokenRParen comentados: a gramatica nao usa parenteses.
         // case '(':
         //     tokenType = TokenLParen;
         //     break;
         // case ')':
         //     tokenType = TokenRParen;
         //     break;
-        // TokenBinop comentado: a gramatica nao define operadores binarios.
         // case '+':
         // case '-':
         // case '/':
@@ -60,11 +64,9 @@ TokenType infer_token_from_initial_char(const char initial_char)
         // case '=':
         //     tokenType = TokenBinop;
         //     break;
-        // TokenUnop comentado: a gramatica nao define operador unario.
         // case '!':
         //     tokenType = TokenUnop;
         //     break;
-        // TokenComma comentado: a gramatica nao usa virgula.
         // case ',':
         //     tokenType = TokenComma;
         //     break;

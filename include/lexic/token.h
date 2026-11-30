@@ -1,44 +1,74 @@
 #ifndef TOKEN_DEFINITION
 #define TOKEN_DEFINITION
 
-typedef enum
+#include <stddef.h>
+
+typedef enum 
 {
     TokenProg,      // 0
     TokenStart,     // 1
     TokenRep,       // 2
     TokenID,        // 3
-    // TokenLParen e TokenRParen comentados: a gramatica nao usa parenteses.
-    // TokenLParen,
-    // TokenRParen,
-    TokenLBrack,    // 4
-    TokenRBrack,    // 5
-    // TokenComma comentado: a gramatica nao usa virgula.
-    // TokenComma,
-    TokenIf,        // 6
-    TokenElse,      // 7
-    TokenSens,      // 8
-    TokenEnd,       // 9
-    TokenInt,       // 10
-    // TokenBinop e TokenUnop comentados: a gramatica nao define operadores.
-    // TokenBinop,
-    // TokenUnop,
-    TokenMover,      // 11
-    TokenDireita,    // 12
-    TokenEsquerda,   // 13
-    TokenLimpar,     // 14
-    TokenVoltarBase, // 15
-    TokenEOF,       // 16
-    TokenSemicolon, // 17
-    TokenIgn,       // 18
-    TokenComment,   // 19
-    TokenNULL       // 20
+    //TokenLParen,    // 4
+    //TokenRParen,    // 5
+    TokenLBrack,    // 6
+    TokenRBrack,    // 7
+    //TokenComma,     // 8
+    TokenIf,        // 9
+    TokenElse,      // 10
+    TokenSensSujo,  // 11
+    TokenSensObs,   // 12
+    TokenEnd,       // 13
+    TokenInt,       // 14
+    TokenEOF,       // 17
+    TokenSemicolon, // 18
+    TokenIgn,       // 19
+    TokenComment,   // 20
+    TokenMover,     // 22
+    TokenDireita,   // 23
+    TokenEsquerda,  // 24
+    TokenLimpar,    // 25
+    TokenVoltarBase,// 26
+    NUM_TERMINALS,   // 28
+    TokenNULL      // 27
 } TokenType;
+
+typedef enum {
+    NT_PreProgram,
+    NT_Program,
+    NT_CommandList,
+    NT_Command,
+    NT_Block,
+    NT_Sensor,
+    NUM_NON_TERMINALS
+} NonTerminal;
+
 
 typedef struct
 {
     TokenType type;
     char *lexeme;
 } Token;
+
+typedef Token Keyword;
+
+static const Keyword KEYWORDS[] = {
+    {TokenDireita, "direita"},
+    {TokenEsquerda, "esquerda"},
+    {TokenEnd, "fim"},
+    {TokenStart, "inicio"},
+    {TokenLimpar, "limpar"},
+    {TokenMover, "mover"},
+    {TokenSensObs, "obstaculo"},
+    {TokenProg, "programa"},
+    {TokenRep, "repetir"},
+    {TokenIf, "se"},
+    {TokenElse, "senao"},
+    {TokenSensSujo, "sujo"},
+    {TokenVoltarBase, "voltar_base"}
+};
+
+static const size_t NUM_KEYWORDS = sizeof(KEYWORDS) / sizeof(KEYWORDS[0]);
 
 TokenType lookup_token(const char *lexeme);
 
