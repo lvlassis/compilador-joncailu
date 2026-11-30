@@ -82,7 +82,7 @@ TokenType infer_token_from_initial_char(const char initial_char)
             if (isalpha(initial_char) || initial_char == '_')
                 tokenType = TokenID;
             else if (isdigit(initial_char)) 
-                tokenType = TokenID;
+                tokenType = TokenInt;
             else 
                 tokenType = TokenNULL;
     }
