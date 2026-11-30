@@ -19,25 +19,6 @@ int handle_state_transition(StateType *state, char caracter)
             case TokenComma:
                 newState = Markup;
                 break;
-            case TokenBinop:
-                switch (caracter)
-                {
-                    case '>':
-                        newState = GreatherThan;
-                        break;
-                    case '<':
-                        newState = LessThan;
-                        break;
-                    case '=':
-                        newState = Equal;
-                        break;
-                    case '!':
-                        newState = Different;
-                        break;
-                    default:
-                        newState = GenericBinop;
-                }
-                break;
             case TokenIgn:
                 newState = Ign;
                 break;

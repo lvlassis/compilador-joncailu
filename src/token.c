@@ -53,20 +53,20 @@ TokenType infer_token_from_initial_char(const char initial_char)
         case ')':
             tokenType = TokenRParen;
             break;
-        case '+':
-        case '-':
-        case '/':
-        case '\%':
-        case '>':
-        case '<':
-        case '|':
-        case '&':
-        case '=':
-            tokenType = TokenBinop;
-            break;
-        case '!':
-            tokenType = TokenUnop;
-            break;
+        // case '+':
+        // case '-':
+        // case '/':
+        // case '\%':
+        // case '>':
+        // case '<':
+        // case '|':
+        // case '&':
+        // case '=':
+        //     tokenType = TokenBinop;
+        //     break;
+        // case '!':
+        //     tokenType = TokenUnop;
+        //     break;
         case ',':
             tokenType = TokenComma;
             break;

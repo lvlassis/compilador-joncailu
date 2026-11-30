@@ -55,12 +55,6 @@ Token lexic_read_token(CompilerContext* ctx) {
                 // Determina se o token realmente é um ID ou uma palavra reservada
                 if (tokenType == TokenID)
                     tokenType = lookup_token(lexemeCopy);
-                
-                // Corrige a estimativa inicial, caso o lexema seja um '!='
-                // Por conta do token inicial, o token estimado é 'TokenUnop'
-                // quando na realidade é 'TokenBinop'
-                else if (tokenType == TokenUnop && state == GenericBinop)
-                    tokenType = TokenBinop;
 
                 finalToken = (Token) {tokenType, lexemeCopy};
             }
