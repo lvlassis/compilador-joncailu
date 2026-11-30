@@ -2,29 +2,29 @@
 
 ## Tokens
 
-| Token            | Categoria         | Lexema(s) / Exemplo                        |
-| ---------------- | ----------------- | ------------------------------------------ |
-| `TokenProg`      | Palavra reservada | `programa`                                 |
-| `TokenStart`     | Palavra reservada | `inicio`                                   |
-| `TokenEnd`       | Palavra reservada | `fim`                                      |
-| `TokenRep`       | Palavra reservada | `repetir`                                  |
-| `TokenIf`        | Palavra reservada | `se`                                       |
-| `TokenElse`      | Palavra reservada | `senao`                                    |
-| `TokenSens`      | Palavra reservada | `sujo`, `obstaculo`                        |
-| `TokenMover`     | Palavra reservada | `mover`                                    |
-| `TokenDireita`   | Palavra reservada | `direita`                                  |
-| `TokenEsquerda`  | Palavra reservada | `esquerda`                                 |
-| `TokenLimpar`    | Palavra reservada | `limpar`                                   |
-| `TokenVoltarBase`| Palavra reservada | `voltar_base`                              |
-| `TokenID`        | Identificador     | nomes de programa e demais identificadores |
-| `TokenInt`       | Número            | sequência de dígitos, ex: `123` (`NUMERO`) |
-| `TokenLBrack`    | Delimitador       | `{` (`ABRE_CHAVES`)                        |
-| `TokenRBrack`    | Delimitador       | `}` (`FECHA_CHAVES`)                       |
-| `TokenSemicolon` | Delimitador       | `;` (`PONTO_VIRGULA`)                      |
-| `TokenIgn`       | Ignorado          | espaço, tabulação, quebra de linha         |
-| `TokenComment`   | Comentário        | `#` até o fim da linha                     |
-| `TokenEOF`       | Fim de arquivo    | -                                          |
-| `TokenNULL`      | Erro léxico       | caractere não reconhecido                  |
+| Token             | Categoria         | Lexema(s) / Exemplo                        |
+| ----------------- | ----------------- | ------------------------------------------ |
+| `TokenProg`       | Palavra reservada | `programa`                                 |
+| `TokenStart`      | Palavra reservada | `inicio`                                   |
+| `TokenEnd`        | Palavra reservada | `fim`                                      |
+| `TokenRep`        | Palavra reservada | `repetir`                                  |
+| `TokenIf`         | Palavra reservada | `se`                                       |
+| `TokenElse`       | Palavra reservada | `senao`                                    |
+| `TokenSens`       | Palavra reservada | `sujo`, `obstaculo`                        |
+| `TokenMover`      | Palavra reservada | `mover`                                    |
+| `TokenDireita`    | Palavra reservada | `direita`                                  |
+| `TokenEsquerda`   | Palavra reservada | `esquerda`                                 |
+| `TokenLimpar`     | Palavra reservada | `limpar`                                   |
+| `TokenVoltarBase` | Palavra reservada | `voltar_base`                              |
+| `TokenID`         | Identificador     | nomes de programa e demais identificadores |
+| `TokenInt`        | Número            | sequência de dígitos, ex: `123` (`NUMERO`) |
+| `TokenLBrack`     | Delimitador       | `{` (`ABRE_CHAVES`)                        |
+| `TokenRBrack`     | Delimitador       | `}` (`FECHA_CHAVES`)                       |
+| `TokenSemicolon`  | Delimitador       | `;` (`PONTO_VIRGULA`)                      |
+| `TokenIgn`        | Ignorado          | espaço, tabulação, quebra de linha         |
+| `TokenComment`    | Comentário        | `#` até o fim da linha                     |
+| `TokenEOF`        | Fim de arquivo    | -                                          |
+| `TokenNULL`       | Erro léxico       | caractere não reconhecido                  |
 
 ## Gramática
 `programa` ->  
