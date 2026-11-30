@@ -14,30 +14,34 @@ int handle_state_transition(StateType *state, char caracter)
             case TokenLBrack:
             case TokenRBrack:
             case TokenSemicolon:
-            case TokenLParen:
-            case TokenRParen:
-            case TokenComma:
+            // TokenLParen, TokenRParen e TokenComma comentados:
+            // a gramatica atual nao usa parenteses nem virgula.
+            // case TokenLParen:
+            // case TokenRParen:
+            // case TokenComma:
                 newState = Markup;
                 break;
-            case TokenBinop:
-                switch (caracter)
-                {
-                    case '>':
-                        newState = GreatherThan;
-                        break;
-                    case '<':
-                        newState = LessThan;
-                        break;
-                    case '=':
-                        newState = Equal;
-                        break;
-                    case '!':
-                        newState = Different;
-                        break;
-                    default:
-                        newState = GenericBinop;
-                }
-                break;
+            // TokenBinop comentado (junto com TokenUnop, em token.h):
+            // a gramatica atual nao define operadores.
+            // case TokenBinop:
+            //     switch (caracter)
+            //     {
+            //         case '>':
+            //             newState = GreatherThan;
+            //             break;
+            //         case '<':
+            //             newState = LessThan;
+            //             break;
+            //         case '=':
+            //             newState = Equal;
+            //             break;
+            //         case '!':
+            //             newState = Different;
+            //             break;
+            //         default:
+            //             newState = GenericBinop;
+            //     }
+            //     break;
             case TokenIgn:
                 newState = Ign;
                 break;
@@ -96,18 +100,18 @@ int handle_state_transition(StateType *state, char caracter)
             }
             return 1;
         
-        case GreatherThan:
-        case LessThan:
-        case Equal:
-        case Different:
-            if (caracter == '=')
-            {
-                *state = GenericBinop;
-                return 0;
-            }
+        // case GreatherThan:
+        // case LessThan:
+        // case Equal:
+        // case Different:
+        //     if (caracter == '=')
+        //     {
+        //         *state = GenericBinop;
+        //         return 0;
+        //     }
+        //
+        //     return 1;
 
-            return 1;
-        
         case StateEOF:
             *state = Error;
             return 1;
