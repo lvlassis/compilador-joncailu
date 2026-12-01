@@ -16,14 +16,11 @@ const char* get_python_func(TokenType t) {
 void generate_python(ASTNode *node, FILE *out, int indent) {
     if (node == NULL) return;
 
-    // 1. Se for o nó raiz do programa, entra no bloco principal
     if (node->type == AST_PROGRAM) {
-        fprintf(out, "# Programa gerado automaticamente\n");
         generate_python(node->block, out, 0);
         return;
     }
 
-    // 2. Se for um AST_BLOCK ({ ... }), apenas repassa a indentação atual para dentro dele
     if (node->type == AST_BLOCK) {
         if (node->block == NULL || node->block->type == AST_IRRELEVANT) {
             fprintf(out, "%*spass\n", indent * 4, "");
@@ -33,7 +30,6 @@ void generate_python(ASTNode *node, FILE *out, int indent) {
         return;
     }
 
-    // 3. Se for um nó de lista (Regra 2: block = comando atual, next = resto da lista)
     if (node->nttype == NT_CommandList) {
         if (node->type != AST_IRRELEVANT) {
             generate_python(node->block, out, indent);
@@ -42,7 +38,6 @@ void generate_python(ASTNode *node, FILE *out, int indent) {
         return;
     }
 
-    // 4. Comandos reais (AST_CMD)
     if (node->type == AST_CMD) {
         // Imprime a indentação da linha atual
         fprintf(out, "%*s", indent * 4, "");
