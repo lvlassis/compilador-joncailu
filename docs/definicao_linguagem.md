@@ -27,11 +27,11 @@
 | `TokenNULL`       | Erro léxico       | caractere não reconhecido                  |
 
 ## Gramática
-1. `programa` ->   `PROGRAMA` `ID` `INICIO` `lista_comandos` `FIM` 
-2. `lista_comandos` ->
+- `programa` -> `PROGRAMA` `ID` `INICIO` `lista_comandos` `FIM` 
+- `lista_comandos` ->
   - `comando` `lista_comandos`
-	| `ε` 
-3. `Comando` ->
+  - | `ε` 
+- `Comando` ->
   - `MOVER` `PONTO_VIRGULA` 
   - | `DIREITA` `PONTO_VIRGULA` 
   - | `ESQUERDA` `PONTO_VIRGULA` 
@@ -40,10 +40,10 @@
   - | `REPETIR` `NUMERO` `bloco` 
   - | `SE` `sensor` `bloco` 
   - | `SE` `sensor` `bloco` `SENAO` `bloco`
-4. `Sensor` ->
+- `Sensor` ->
   - `SUJO` 
   - | `OBSTACULO` 
-5. `bloco` ->
+- `bloco` ->
   - `ABRE_CHAVES` `lista_comandos` `FECHA_CHAVES` 
 
 ## Diagrama de Estados LR
