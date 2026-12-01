@@ -5,6 +5,24 @@
 #include "codegen.h"
 
 
+static void print_help(void) {
+    printf("Compilador joncailu\n\n");
+    printf("Uso:\n\n");
+    printf("  joncailu <input_file>\n");
+    printf("      Gera o arquivo com nome genérico dentro da pasta onde você está ./out.py;\n\n");
+    printf("  joncailu -l [--lexical] <input_file>\n");
+    printf("      Faz apenas a análise léxica e te retorna a lista de tokens;\n\n");
+    printf("  joncailu -s [--syntactic] <input_file>\n");
+    printf("      Faz a análise léxica, a análise sintática, e printa apenas a Árvore Sintática Abstrata\n\n");
+    printf("  joncailu -d [--debug] <input_file>\n");
+    printf("      Faz ambas as análises. Mostra passo a passo as ações que foram tomadas, os tokens\n");
+    printf("      que foram levados e o estado da pilha. Em seguida mostra a AST.\n\n");
+    printf("  joncailu <input_file> -o <output_file>\n");
+    printf("      Compila e salva no caminho especificado\n\n");
+    printf("  joncailu -h [--help]\n");
+    printf("      Mostra esta ajuda\n");
+}
+
 int main(int argc, char *argv[]) {
 
     const char *inputPath = NULL;
@@ -12,7 +30,12 @@ int main(int argc, char *argv[]) {
     int lexical = 0, syntactic = 0, generateCode = 1, debug = 0;
 
     for (int i = 1; i < argc; i++) {
-        if (strcmp(argv[i], "--lexical") == 0)
+        if (strcmp(argv[i], "--help") == 0 || strcmp(argv[i], "-h") == 0)
+        {
+            print_help();
+            return 0;
+        }
+        else if (strcmp(argv[i], "--lexical") == 0)
         {
             lexical = 1;
             generateCode = 0;
