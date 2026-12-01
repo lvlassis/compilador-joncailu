@@ -14,14 +14,14 @@ kanban-plugin: board
 
 - [ ] [[E02H04 - Implementar Análise Sintática]]
 	#Jonathas
-- [ ] [[E02H01 - Implementar automação de testes de programas]]
-	#Caio
 - [ ] [[E02H02 - Documentar]]
 	#Lucas
 
 
 ## Implementado
 
+- [ ] [[E02H01 - Implementar automação de testes de programas]]
+	#Caio
 
 
 ## Fechada
