@@ -78,3 +78,24 @@ Token lexic_read_token(CompilerContext* ctx) {
     ctx->column += lexemeLenght;
     return finalToken;
 }
+
+int lexic_analyze(CompilerContext *ctx)
+{
+    int success = 1;
+    Token token;
+
+    do
+    {
+        token = lexic_read_token(ctx);
+
+        if (token.type == TokenNULL)
+            success = 0;
+        else
+            token_print(&token);
+
+        if (token.type != TokenEOF)
+            free_token(&token);
+    } while (token.type != TokenEOF);
+
+    return success;
+}
