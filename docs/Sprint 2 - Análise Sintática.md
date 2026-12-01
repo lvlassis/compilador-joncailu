@@ -4,20 +4,20 @@ kanban-plugin: board
 
 ---
 
-## História
-
-- [ ] [[E02H01 - Implementar automação de testes de programas]]
-	#Lucas
-
-
 ## Aberta
 
-- [ ] [[E02H01T01- Implementar make tests]]
-	#Lucas
+- [ ] [[E02H05 - Implementar Geração de Código]]
+- [ ] [[E02H03 - Implementar Análise Semântica]]
 
 
 ## Em Andamento
 
+- [ ] [[E02H04 - Implementar Análise Sintática]]
+	#Jonathas
+- [ ] [[E02H01 - Implementar automação de testes de programas]]
+	#Caio
+- [ ] [[E02H02 - Documentar]]
+	#Lucas
 
 
 ## Implementado
@@ -33,6 +33,6 @@ kanban-plugin: board
 
 %% kanban:settings
 ```
-{"kanban-plugin":"board","list-collapse":[false,false,false,false,false]}
+{"kanban-plugin":"board","list-collapse":[false,false,false]}
 ```
 %%

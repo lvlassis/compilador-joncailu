@@ -5,6 +5,11 @@
       "tagKey": "#Lucas",
       "color": "rgba(255, 255, 255, 1)",
       "backgroundColor": "rgba(90, 72, 2, 1)"
+    },
+    {
+      "tagKey": "#Caio",
+      "color": "rgba(227, 236, 239, 1)",
+      "backgroundColor": "rgba(4, 90, 118, 1)"
     }
   ],
   "move-dates": true
