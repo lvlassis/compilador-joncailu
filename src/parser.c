@@ -3,12 +3,13 @@
 #include "lexic/token.h"
 
 // Função que chama repetidamente o analizado léxico para ler o próximo token
-int parser_parse(CompilerContext *ctx) {
+int parser_parse(CompilerContext *ctx, ASTNode *rootNode) {
     Token t;
     Action action;
     Production prod;
 
-    int stack[1024];
+    int stack[STACK_SIZE];
+    ASTNode ASTStack[STACK_SIZE];
     int sp = 0;
     stack[sp] = 0;
 
@@ -30,23 +31,85 @@ int parser_parse(CompilerContext *ctx) {
 
         if (t.type != TokenNULL) 
             token_print(&t);
-        if (action.type != ACT_REDUCE && action.type != ACT_ACCEPT)
-            free_token(&t);
-
+        
+        ASTNode node;
+        initNode(&node);
         switch (action.type)
         {
             case ACT_REDUCE:
                 prod = rules[action.value];
-                sp -= prod.rtn;
+                node.type = getNodeTypeFromNTerminals((Token){prod.nt, ""});
+                node.nttype = prod.nt;
+
+                switch (node.type)
+                    {
+                        case AST_PROGRAM:
+                            node.block = copyASTNode(&ASTStack[--sp]); // Ignora FIM, pega Lista de comandos
+                            sp -= 4; // Ignora INICIO, ID e PROGRAMA
+                            break;
+                        case AST_SENSOR:
+                            node.ttype = ASTStack[sp--].ttype; // Ignora sujo/obstáculo
+                            break;
+                        case AST_BLOCK:
+                            node.block = copyASTNode(&ASTStack[--sp]); // Ignora } e pega Lista de comandos
+                            sp-=2; // Ignora {}
+                            break;
+                        case AST_CMD:
+                            switch (action.value) // Tratamento diferente dependendo da regra
+                            {
+                                case 2:
+                                    node.next = copyASTNode(&ASTStack[sp--]);
+                                    node.block = copyASTNode(&ASTStack[sp--]);
+                                    break;
+                                case 3:
+                                    node.ttype = ASTStack[sp - 1].ttype;
+                                    sp -= 2;
+                                    break;
+                                case 4:
+                                    node.block = copyASTNode(&ASTStack[sp--]); // Pega bloco e diminui
+                                    if (ASTStack[sp].type == AST_LITERAL) // Lida com o loop de repetição
+                                    {
+                                        node.rep = ASTStack[sp--].rep; // Pera variável de controle e vai para REPETIR
+                                        sp--; // Ignora REPETIR
+                                    }
+                                    else // Lida com SE sem ELSE
+                                    {
+                                        node.condition = copyASTNode(&ASTStack[sp--]);
+                                        sp--;
+                                    }
+                                    break;
+                                case 5:
+                                    node.else_block = copyASTNode(&ASTStack[sp--]);
+                                    sp--;
+                                    node.block = copyASTNode(&ASTStack[sp--]);
+                                    node.condition = copyASTNode(&ASTStack[sp--]);
+                                    sp--;
+                                    break;
+                                case 8:
+                                    // Não diminui nenhum estado
+                                    node.type = AST_IRRELEVANT;
+                                    break;
+                            }
+                    }
+
                 stack[++sp] = gotoTable[stack[sp]][prod.nt];
+                ASTStack[sp] = node;
                 reducing = 1;
                 break;
             case ACT_SHIFT:
-                stack[++sp] = action.value;
-                //printf("stack: %d at sp %d\n", stack[sp], sp);
+                stack[sp+1] = action.value;
+
+                node.ttype = t.type;
+                node.type = getNodeTypeFromTerminals(t);
+                if (node.ttype == TokenInt)
+                    node.rep = atoi(t.lexeme);
+
+                ASTStack[++sp] = node;
                 break;
             case ACT_ACCEPT:
-                printf("FUNCIONOU POOXAAAAA!");
+                printf("FUNCIONOU POOXAAAAA!\n");
+                printNode(&ASTStack[1], 4);
+                *rootNode = ASTStack[1];
                 return 0;
             case ACT_ERROR:
                 printf("Tem erro aí, mano!");
@@ -58,8 +121,124 @@ int parser_parse(CompilerContext *ctx) {
             printf("| %d ", stack[i]);
         }
         printf("\n\n");
+
+        //printNode(&ASTStack[0]);
+        if (action.type != ACT_REDUCE && action.type != ACT_ACCEPT)
+            free_token(&t);
     } while (action.type != ACT_ERROR);
     return 1;
+}
+
+
+void initNode(ASTNode *node)
+{
+    node->type = AST_IRRELEVANT;
+    node->ttype = TokenNULL;
+    node->nttype = NT_Null;
+    node->str = NULL;
+    node->rep = 0;
+    node->block = NULL;
+    node->condition = NULL;
+    node->else_block = NULL;
+    node->next = NULL;
+}
+
+ASTNode *copyASTNode(ASTNode *original)
+{
+    if (original == NULL) return NULL;
+
+    ASTNode *newNode = malloc(sizeof(ASTNode));
+    if (newNode == NULL) return NULL;
+
+    newNode->type = original->type;
+    newNode->ttype = original->ttype;
+    newNode->nttype = original->nttype;
+    newNode->str = original->str;
+    newNode->rep = original->rep;
+    newNode->block = original->block;
+    newNode->condition = original->condition;
+    newNode->else_block = original->else_block;
+    newNode->next = original->next;
+
+    return newNode;
+}
+
+ASTNodeType getNodeTypeFromTerminals(Token token)
+{
+    switch (token.type)
+    {
+        case TokenProg:
+            return AST_PROGRAM;
+        case TokenRep:
+            return AST_REPEAT;
+        case TokenID:
+        case TokenInt:
+            return AST_LITERAL;
+        case TokenIf:
+        case TokenElse:
+            return AST_IF;
+        case TokenSensSujo:
+        case TokenSensObs:
+            return AST_SENSOR;
+        case TokenMover:
+        case TokenDireita:
+        case TokenEsquerda:
+        case TokenLimpar:
+        case TokenVoltarBase:
+            return AST_CMD;
+        case TokenStart:
+        case TokenLBrack:
+        case TokenRBrack:
+        case TokenEnd:
+        case TokenEOF:
+        case TokenSemicolon:
+            return AST_IRRELEVANT;
+    }
+}
+
+ASTNodeType getNodeTypeFromNTerminals(Token token)
+{
+    switch (token.type)
+    {   
+        case NT_PreProgram:
+        case NT_Program:
+            return AST_PROGRAM;
+        case NT_CommandList:
+        case NT_Command:
+            return AST_CMD;
+        case NT_Block:
+            return AST_BLOCK;
+        case NT_Sensor:
+            return AST_SENSOR;
+    }
+}
+
+void printNode(ASTNode *node, int indentation)
+{
+
+    printf("[AST_TYPE:%d | TokenType: %d | Lexema ID: [NULL] | Rep: %d | \n", 
+        node->type, node->ttype, node->rep);
+    if (node->condition != NULL)
+    {
+        for (int i=0; i<indentation;i++) printf(" ");
+        printf("| Condition: "); printNode(node->condition, indentation+4);
+    }
+    if (node->block != NULL)
+    {
+        for (int i=0; i<indentation;i++) printf(" ");
+        printf("| Block: "); printNode(node->block, indentation+4);
+    }
+    if (node->else_block != NULL)
+    {
+        for (int i=0; i<indentation;i++) printf(" ");
+        printf("| ElseBlock: "); printNode(node->else_block, indentation+4);
+    }
+    if (node->next != NULL)
+    {
+        for (int i=0; i<indentation;i++) printf(" ");
+        printf("| Next: "); printNode(node->next, indentation+4);
+    }
+    printf("]");
 }
 
 const Production rules[] = {
