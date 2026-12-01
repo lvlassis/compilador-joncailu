@@ -2,23 +2,47 @@
 #include <stdlib.h>
 #include "compiler.h"
 #include "lexic/lexic.h"
+#include "parser.h"
 
 typedef struct
 {
     const char *path;
     int expect_success;
-} LexicalCase;
+} TestCase;
 
 // Casos de teste da análise léxica.
 // Para adicionar um novo caso, basta incluir o arquivo .jkl em tests/ e registrá-lo aqui.
-static const LexicalCase LEXICAL_CASES[] = {
+static const TestCase LEXICAL_CASES[] = {
     {"tests/teste_lexico_correto.jkl", 1},
     {"tests/teste_lexico_arroba.jkl", 0},
 };
 
 static const size_t NUM_LEXICAL_CASES = sizeof(LEXICAL_CASES) / sizeof(LEXICAL_CASES[0]);
 
-static int run_lexical_case(const LexicalCase *test_case)
+// Casos de teste da análise sintática.
+// Para adicionar um novo caso, basta incluir o arquivo .jkl em tests/ e registrá-lo aqui.
+static const TestCase SYNTACTIC_CASES[] = {
+    {"tests/teste_sintatico_correto.jkl", 1},
+    {"tests/teste_sintatico_FechaChave.jkl", 0},
+    {"tests/teste_sintatico_ID.jkl", 0},
+    {"tests/teste_sintatico_NUM.jkl", 0},
+    {"tests/teste_sintatico_PontoVirgula.jkl", 0},
+    {"tests/teste_sintatico_sensor.jkl", 0},
+};
+
+static const size_t NUM_SYNTACTIC_CASES = sizeof(SYNTACTIC_CASES) / sizeof(SYNTACTIC_CASES[0]);
+
+static void print_result(const TestCase *test_case, int success)
+{
+    int passed = (success == test_case->expect_success);
+    printf("[%s] %s (esperado: %s, obtido: %s)\n",
+        passed ? "PASS" : "FAIL",
+        test_case->path,
+        test_case->expect_success ? "sucesso" : "erro",
+        success ? "sucesso" : "erro");
+}
+
+static int run_lexical_case(const TestCase *test_case)
 {
     CompilerContext ctx;
     if (!init_compiler_from_path(&ctx, test_case->path))
@@ -29,14 +53,29 @@ static int run_lexical_case(const LexicalCase *test_case)
 
     int success = lexic_analyze(&ctx);
 
-    int passed = (success == test_case->expect_success);
-    printf("[%s] %s (esperado: %s, obtido: %s)\n",
-        passed ? "PASS" : "FAIL",
-        test_case->path,
-        test_case->expect_success ? "sucesso" : "erro",
-        success ? "sucesso" : "erro");
+    print_result(test_case, success);
 
-    return passed;
+    return success == test_case->expect_success;
+}
+
+static int run_syntactic_case(const TestCase *test_case)
+{
+    CompilerContext ctx;
+    if (!init_compiler_from_path(&ctx, test_case->path))
+    {
+        fprintf(stderr, "Nao foi possivel abrir o arquivo '%s'\n", test_case->path);
+        exit(1);
+    }
+
+    ASTNode rootNode;
+    initNode(&rootNode);
+
+    // parser_parse retorna 0 em caso de sucesso e 1 em caso de erro de sintaxe.
+    int success = (parser_parse(&ctx, &rootNode, 0, 0, 0) == 0);
+
+    print_result(test_case, success);
+
+    return success == test_case->expect_success;
 }
 
 int main(void)
@@ -50,7 +89,15 @@ int main(void)
             failures++;
     }
 
-    printf("\n%zu/%zu testes passaram.\n", NUM_LEXICAL_CASES - failures, NUM_LEXICAL_CASES);
+    printf("\n== Testes de analise sintatica ==\n");
+    for (size_t i = 0; i < NUM_SYNTACTIC_CASES; i++)
+    {
+        if (!run_syntactic_case(&SYNTACTIC_CASES[i]))
+            failures++;
+    }
+
+    size_t total = NUM_LEXICAL_CASES + NUM_SYNTACTIC_CASES;
+    printf("\n%zu/%zu testes passaram.\n", total - failures, total);
 
     return failures > 0 ? 1 : 0;
 }
