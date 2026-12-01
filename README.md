@@ -1,5 +1,7 @@
 # Compilador joncailu
 
+Compilador da linguagem Joncailu, que compila para Python. Linguagem desenvolvida para a matéria de compiladores do curso de Engenharia de Computação da Universidade Federal de Goiás, ministrada pela professor Dr. Rubens
+
 ## Uso
 
 1. `jocailu <input_file>`

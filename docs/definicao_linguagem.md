@@ -29,22 +29,22 @@
 ## Gramática
 1. `programa` ->   `PROGRAMA` `ID` `INICIO` `lista_comandos` `FIM` 
 2. `lista_comandos` ->
-	`comando` `lista_comandos`
+  - `comando` `lista_comandos`
 	| `ε` 
 3. `Comando` ->
-	`MOVER` `PONTO_VIRGULA` 
-    | `DIREITA` `PONTO_VIRGULA` 
-    | `ESQUERDA` `PONTO_VIRGULA` 
-    | `LIMPAR` `PONTO_VIRGULA` 
-    | `VOLTAR_BASE` `PONTO_VIRGULA` 
-    | `REPETIR` `NUMERO` `bloco` 
-    | `SE` `sensor` `bloco` 
-    | `SE` `sensor` `bloco` `SENAO` `bloco`
+  - `MOVER` `PONTO_VIRGULA` 
+  - | `DIREITA` `PONTO_VIRGULA` 
+  - | `ESQUERDA` `PONTO_VIRGULA` 
+  - | `LIMPAR` `PONTO_VIRGULA` 
+  - | `VOLTAR_BASE` `PONTO_VIRGULA` 
+  - | `REPETIR` `NUMERO` `bloco` 
+  - | `SE` `sensor` `bloco` 
+  - | `SE` `sensor` `bloco` `SENAO` `bloco`
 4. `Sensor` ->
-	`SUJO` 
-	| `OBSTACULO` 
+  - `SUJO` 
+  - | `OBSTACULO` 
 5. `bloco` ->
-    `ABRE_CHAVES` `lista_comandos` `FECHA_CHAVES` 
+  - `ABRE_CHAVES` `lista_comandos` `FECHA_CHAVES` 
 
 ## Diagrama de Estados LR
 ![Diagrama de Estados LR](assets/diagrama_estados_lr.svg)
