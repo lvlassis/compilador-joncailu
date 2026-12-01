@@ -1,9 +1,9 @@
-programa quadradinho;
+programa quadradinho
 
-inicio {
-    repetir {
-        andar();
-        andar();
-        direita();
-    }
+inicio
+
+repetir 5 {
+    mover;
 }
+
+fim

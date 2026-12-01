@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
-#include "include/token.h"
+#include "lexic/token.h"
 
 
 static int compare_keywords(const void *word, const void *element)
@@ -47,29 +47,29 @@ TokenType infer_token_from_initial_char(const char initial_char)
         case ';':
             tokenType = TokenSemicolon;
             break;
-        case '(':
-            tokenType = TokenLParen;
-            break;
-        case ')':
-            tokenType = TokenRParen;
-            break;
-        case '+':
-        case '-':
-        case '/':
-        case '\%':
-        case '>':
-        case '<':
-        case '|':
-        case '&':
-        case '=':
-            tokenType = TokenBinop;
-            break;
-        case '!':
-            tokenType = TokenUnop;
-            break;
-        case ',':
-            tokenType = TokenComma;
-            break;
+        // case '(':
+        //     tokenType = TokenLParen;
+        //     break;
+        // case ')':
+        //     tokenType = TokenRParen;
+        //     break;
+        // case '+':
+        // case '-':
+        // case '/':
+        // case '\%':
+        // case '>':
+        // case '<':
+        // case '|':
+        // case '&':
+        // case '=':
+        //     tokenType = TokenBinop;
+        //     break;
+        // case '!':
+        //     tokenType = TokenUnop;
+        //     break;
+        // case ',':
+        //     tokenType = TokenComma;
+        //     break;
         case '\n':
         case ' ':
         case '\t':
@@ -82,7 +82,7 @@ TokenType infer_token_from_initial_char(const char initial_char)
             if (isalpha(initial_char) || initial_char == '_')
                 tokenType = TokenID;
             else if (isdigit(initial_char)) 
-                tokenType = TokenID;
+                tokenType = TokenInt;
             else 
                 tokenType = TokenNULL;
     }
@@ -91,6 +91,12 @@ TokenType infer_token_from_initial_char(const char initial_char)
 
 void token_print(const Token *t)
 {   
+    if (t->type == TokenEOF)
+    {
+        printf("Lexema: [EOF] | TokenNumber: %d\n", t->type);
+        return;
+    }
+
     switch (t->lexeme[0])
     {
         case ' ':
@@ -102,6 +108,8 @@ void token_print(const Token *t)
         case '\n':
             printf("Lexema: ['\\n'] | TokenNumber: %d\n", t->type);
             break;
+        case ((char) EOF):
+
         default:
             printf("Lexema: [%s] | TokenNumber: %d\n", t->lexeme, t->type);
     }

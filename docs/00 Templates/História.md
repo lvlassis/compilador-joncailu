@@ -1,6 +1,4 @@
 # {{title}}
-Atribuido para:
-- #exemplo
 ## Descrição
 **Como** usuário...
 **Quero** que...

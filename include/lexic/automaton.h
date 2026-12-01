@@ -5,10 +5,12 @@ typedef enum {
     Id,
     Comment,
     Numeric,
-    GreatherThan,
-    LessThan,
-    Equal,
-    Different,
+    // GreatherThan, LessThan, Equal e Different comentados:
+    // a gramatica atual nao define tokens de comparacao (>, <, >=, !=, ==).
+    // GreatherThan,
+    // LessThan,
+    // Equal,
+    // Different,
     Error,
     StateEOF,
     GenericBinop,
