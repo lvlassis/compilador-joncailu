@@ -3,7 +3,7 @@
 #include "lexic/token.h"
 
 // Função que chama repetidamente o analizado léxico para ler o próximo token
-int parser_parse(CompilerContext *ctx) {
+int parser_parse(CompilerContext *ctx, ASTNode *rootNode) {
     Token t;
     Action action;
     Production prod;
@@ -39,7 +39,7 @@ int parser_parse(CompilerContext *ctx) {
             case ACT_REDUCE:
                 prod = rules[action.value];
                 node.type = getNodeTypeFromNTerminals((Token){prod.nt, ""});
-                node.ttype = prod.nt;
+                node.nttype = prod.nt;
 
                 switch (node.type)
                     {
@@ -48,11 +48,11 @@ int parser_parse(CompilerContext *ctx) {
                             sp -= 4; // Ignora INICIO, ID e PROGRAMA
                             break;
                         case AST_SENSOR:
-                            sp--; // Ignora sujo/obstáculo
+                            node.ttype = ASTStack[sp--].ttype; // Ignora sujo/obstáculo
                             break;
                         case AST_BLOCK:
                             node.block = copyASTNode(&ASTStack[--sp]); // Ignora } e pega Lista de comandos
-                            sp--; // Ignora {}
+                            sp-=2; // Ignora {}
                             break;
                         case AST_CMD:
                             switch (action.value) // Tratamento diferente dependendo da regra
@@ -62,6 +62,7 @@ int parser_parse(CompilerContext *ctx) {
                                     node.block = copyASTNode(&ASTStack[sp--]);
                                     break;
                                 case 3:
+                                    node.ttype = ASTStack[sp - 1].ttype;
                                     sp -= 2;
                                     break;
                                 case 4:
@@ -86,6 +87,7 @@ int parser_parse(CompilerContext *ctx) {
                                     break;
                                 case 8:
                                     // Não diminui nenhum estado
+                                    node.type = AST_IRRELEVANT;
                                     break;
                             }
                     }
@@ -105,7 +107,9 @@ int parser_parse(CompilerContext *ctx) {
                 ASTStack[++sp] = node;
                 break;
             case ACT_ACCEPT:
-                printf("FUNCIONOU POOXAAAAA!");
+                printf("FUNCIONOU POOXAAAAA!\n");
+                printNode(&ASTStack[1], 4);
+                *rootNode = ASTStack[1];
                 return 0;
             case ACT_ERROR:
                 printf("Tem erro aí, mano!");
@@ -118,6 +122,7 @@ int parser_parse(CompilerContext *ctx) {
         }
         printf("\n\n");
 
+        //printNode(&ASTStack[0]);
         if (action.type != ACT_REDUCE && action.type != ACT_ACCEPT)
             free_token(&t);
     } while (action.type != ACT_ERROR);
@@ -129,6 +134,7 @@ void initNode(ASTNode *node)
 {
     node->type = AST_IRRELEVANT;
     node->ttype = TokenNULL;
+    node->nttype = NT_Null;
     node->str = NULL;
     node->rep = 0;
     node->block = NULL;
@@ -146,6 +152,7 @@ ASTNode *copyASTNode(ASTNode *original)
 
     newNode->type = original->type;
     newNode->ttype = original->ttype;
+    newNode->nttype = original->nttype;
     newNode->str = original->str;
     newNode->rep = original->rep;
     newNode->block = original->block;
@@ -204,6 +211,34 @@ ASTNodeType getNodeTypeFromNTerminals(Token token)
         case NT_Sensor:
             return AST_SENSOR;
     }
+}
+
+void printNode(ASTNode *node, int indentation)
+{
+
+    printf("[AST_TYPE:%d | TokenType: %d | Lexema ID: [NULL] | Rep: %d | \n", 
+        node->type, node->ttype, node->rep);
+    if (node->condition != NULL)
+    {
+        for (int i=0; i<indentation;i++) printf(" ");
+        printf("| Condition: "); printNode(node->condition, indentation+4);
+    }
+    if (node->block != NULL)
+    {
+        for (int i=0; i<indentation;i++) printf(" ");
+        printf("| Block: "); printNode(node->block, indentation+4);
+    }
+    if (node->else_block != NULL)
+    {
+        for (int i=0; i<indentation;i++) printf(" ");
+        printf("| ElseBlock: "); printNode(node->else_block, indentation+4);
+    }
+    if (node->next != NULL)
+    {
+        for (int i=0; i<indentation;i++) printf(" ");
+        printf("| Next: "); printNode(node->next, indentation+4);
+    }
+    printf("]");
 }
 
 const Production rules[] = {

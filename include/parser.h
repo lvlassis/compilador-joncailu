@@ -40,6 +40,7 @@ typedef enum {
 typedef struct ASTNode {
     ASTNodeType type;
     TokenType ttype;
+    TokenType nttype;
     char* str; // Lexema dos IDs
     int rep; // Número de repetições em repeat n <block>
     struct ASTNode *block; // Bloco principal de if ou repeat
@@ -54,10 +55,11 @@ extern const Action actionTable[NUM_STATES][NUM_TERMINALS];
 
 // Função de parsing
 // Recebe o contexto do compilador (arquivo source) e iniciará o processo de parsing do código-fonte, construindo a árvore de sintaxe abstrata (AST) e verificando a conformidade com a gramática da linguagem.
-int parser_parse(CompilerContext* ctx);
+int parser_parse(CompilerContext* ctx, ASTNode* rootNode);
 ASTNodeType getNodeTypeFromTerminals(Token token);
 ASTNodeType getNodeTypeFromNTerminals(Token token);
 ASTNode *copyASTNode(ASTNode *original);
 void initNode(ASTNode *node);
+void printNode(ASTNode *node, int indentation);
 
-#endif // PARSER_H
+#endif

@@ -40,7 +40,8 @@ typedef enum {
     NT_Command,
     NT_Block,
     NT_Sensor,
-    NUM_NON_TERMINALS
+    NUM_NON_TERMINALS,
+    NT_Null
 } NonTerminal;
 
 

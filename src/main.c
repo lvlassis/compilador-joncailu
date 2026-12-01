@@ -1,5 +1,6 @@
 #include "parser.h"
 #include "compiler.h"
+#include "codegen.h"
 
 
 int main(int argc, char *argv[]) {
@@ -24,7 +25,21 @@ int main(int argc, char *argv[]) {
     init_compiler(&ctx, file_pointer);
 
     // Executa a compilação!
-    parser_parse(&ctx);
+    ASTNode rootNode;
+    initNode(&rootNode);
+    parser_parse(&ctx, &rootNode);
+
+    FILE *out = fopen("out.py", "w");
+    if (out == NULL)
+    {
+        perror("Erro ao criar o arquivo saida.py");
+        return 1;
+    }
+
+    generate_python(&rootNode, out, 0);
+
+    fclose(out);
+    printf("Arquivo saida.py gerado com sucesso!\n");
 
     return 0;
 }
