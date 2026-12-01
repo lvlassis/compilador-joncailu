@@ -93,25 +93,64 @@ void token_print(const Token *t)
 {   
     if (t->type == TokenEOF)
     {
-        printf("Lexema: [EOF] | TokenNumber: %d\n", t->type);
+        printf("TokenType: %s | Lexema: [EOF]\n", getTokenName(t->type));
         return;
     }
 
     switch (t->lexeme[0])
     {
         case ' ':
-            printf("Lexema: [' '] | TokenNumber: %d\n", t->type);
+            printf("TokenType: %s | Lexema: [' ']\n", getTokenName(t->type));
             break;
         case '\t':
-            printf("Lexema: ['\\t'] | TokenNumber: %d\n", t->type);
+            printf("TokenType: %s | Lexema: ['\\t']\n", getTokenName(t->type));
             break;
         case '\n':
-            printf("Lexema: ['\\n'] | TokenNumber: %d\n", t->type);
+            printf("TokenType: %s | Lexema: ['\\n']\n", getTokenName(t->type));
             break;
         case ((char) EOF):
 
         default:
-            printf("Lexema: [%s] | TokenNumber: %d\n", t->lexeme, t->type);
+            printf("TokenNumber: %s | Lexema: [%s]\n", getTokenName(t->type), t->lexeme);
+    }
+}
+
+const char* getTokenName(TokenType t) {
+    switch (t) {
+        case TokenProg:       return "TokenProg";
+        case TokenStart:      return "TokenStart";
+        case TokenRep:        return "TokenRep";
+        case TokenID:         return "TokenID";
+        case TokenLBrack:     return "TokenLBrack";
+        case TokenRBrack:     return "TokenRBrack";
+        case TokenIf:         return "TokenIf";
+        case TokenElse:       return "TokenElse";
+        case TokenSensSujo:   return "TokenSensSujo";
+        case TokenSensObs:    return "TokenSensObs";
+        case TokenEnd:        return "TokenEnd";
+        case TokenInt:        return "TokenInt";
+        case TokenEOF:        return "TokenEOF";
+        case TokenSemicolon:  return "TokenSemicolon";
+        case TokenMover:      return "TokenMover";
+        case TokenDireita:    return "TokenDireita";
+        case TokenEsquerda:   return "TokenEsquerda";
+        case TokenLimpar:     return "TokenLimpar";
+        case TokenVoltarBase: return "TokenVoltarBase";
+        case TokenNULL:       return NULL;
+        default:              return "TokenUnknown";
+    }
+}
+
+const char* getNonTerminalName(NonTerminal nt) {
+    switch (nt) {
+        case NT_PreProgram:  return "NT_PreProgram";
+        case NT_Program:     return "NT_Program";
+        case NT_CommandList: return "NT_CommandList";
+        case NT_Command:     return "NT_Command";
+        case NT_Block:       return "NT_Block";
+        case NT_Sensor:      return "NT_Sensor";
+        case NT_Null:        return NULL;
+        default:             return "NT_Unknown";
     }
 }
 

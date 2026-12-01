@@ -3,7 +3,7 @@
 #include "lexic/token.h"
 
 // Função que chama repetidamente o analizado léxico para ler o próximo token
-int parser_parse(CompilerContext *ctx, ASTNode *rootNode) {
+int parser_parse(CompilerContext *ctx, ASTNode *rootNode, int lexical, int syntactic, int debug) {
     Token t;
     Action action;
     Production prod;
@@ -18,19 +18,32 @@ int parser_parse(CompilerContext *ctx, ASTNode *rootNode) {
         if (reducing)
         {
             reducing = 0;
+
+            action = actionTable[stack[sp]][t.type];
+            if (debug) 
+            {
+                printf("Action: t[%d] v[%d] | \n", action.type, action.value);
+                if (t.type != TokenNULL) 
+                    token_print(&t);
+            }
         }
         else 
         {
             t = lexic_read_token(ctx);
             if (t.type == TokenNULL || t.type == TokenIgn)
                 continue;
+
+            if (lexical && !debug && t.type != TokenNULL) 
+                token_print(&t);
         }
         action = actionTable[stack[sp]][t.type];
-        printf("Action: t[%d] v[%d] | \n", action.type, action.value);
 
-
-        if (t.type != TokenNULL) 
-            token_print(&t);
+        if (debug) 
+        {
+            printf("Action: t[%d] v[%d] | \n", action.type, action.value);
+            if (t.type != TokenNULL) 
+                token_print(&t);
+        }
         
         ASTNode node;
         initNode(&node);
@@ -107,22 +120,29 @@ int parser_parse(CompilerContext *ctx, ASTNode *rootNode) {
                 ASTStack[++sp] = node;
                 break;
             case ACT_ACCEPT:
-                printf("FUNCIONOU POOXAAAAA!\n");
-                printNode(&ASTStack[1], 4);
+                if (syntactic || debug)
+                {
+                    printf("\n");
+                    printNode(&ASTStack[1], 0, "Root");
+                }
                 *rootNode = ASTStack[1];
                 return 0;
             case ACT_ERROR:
-                printf("Tem erro aí, mano!");
+                fprintf(stderr, "Syntax Error (l: %d, c: %d): Unexpected token\n", 
+                    ctx->row, ctx->column);
                 return 1;
         }
-        printf("Stack: ");
-        for(int i = 0; i <= sp; i++)
-        {
-            printf("| %d ", stack[i]);
-        }
-        printf("\n\n");
 
-        //printNode(&ASTStack[0]);
+        if (debug) 
+        {
+            printf("Stack: ");
+            for(int i = 0; i <= sp; i++)
+            {
+                printf("| %d ", stack[i]);
+            }
+            printf("\n\n");
+        }
+
         if (action.type != ACT_REDUCE && action.type != ACT_ACCEPT)
             free_token(&t);
     } while (action.type != ACT_ERROR);
@@ -213,32 +233,65 @@ ASTNodeType getNodeTypeFromNTerminals(Token token)
     }
 }
 
-void printNode(ASTNode *node, int indentation)
-{
+const char* getASTTypeName(ASTNodeType type) {
+    switch (type) {
+        case AST_PROGRAM:    return "PROGRAM";
+        case AST_REPEAT:     return "REPEAT";
+        case AST_CMD:        return "CMD";
+        case AST_LITERAL:    return "LITERAL";
+        case AST_IF:         return "IF";
+        case AST_BLOCK:      return "BLOCK";
+        case AST_SENSOR:     return "SENSOR";
+        case AST_IRRELEVANT: return "EMPTY/IRRELEVANT";
+        default:             return "UNKNOWN";
+    }
+}
 
-    printf("[AST_TYPE:%d | TokenType: %d | Lexema ID: [NULL] | Rep: %d | \n", 
-        node->type, node->ttype, node->rep);
+
+void printNode(ASTNode *node, int depth, const char *label) {
+    if (node == NULL) return;
+
+    for (int i = 0; i < depth; i++) {
+        printf("    ");
+    }
+    if (depth > 0) {
+        printf("└── ");
+    }
+
+    if (label != NULL) {
+        printf("%s: ", label);
+    }
+
+    printf("[%s", getASTTypeName(node->type));
+
+    const char *ntName = getNonTerminalName(node->nttype);
+    if (ntName != NULL) {
+        printf(" | nt: %s", ntName);
+    }
+
+    const char *tokName = getTokenName(node->ttype);
+    if (tokName != NULL) {
+        printf(" | op: '%s'", tokName);
+    }
+    if (node->str != NULL) {
+        printf(" | id: '%s'", node->str);
+    }
+    if (node->rep > 0) {
+        printf(" | rep: %d", node->rep);
+    }
+    printf("]\n");
+
     if (node->condition != NULL)
-    {
-        for (int i=0; i<indentation;i++) printf(" ");
-        printf("| Condition: "); printNode(node->condition, indentation+4);
-    }
+        printNode(node->condition, depth + 1, "Condition");
+
     if (node->block != NULL)
-    {
-        for (int i=0; i<indentation;i++) printf(" ");
-        printf("| Block: "); printNode(node->block, indentation+4);
-    }
+        printNode(node->block, depth + 1, "Block");
+
     if (node->else_block != NULL)
-    {
-        for (int i=0; i<indentation;i++) printf(" ");
-        printf("| ElseBlock: "); printNode(node->else_block, indentation+4);
-    }
+        printNode(node->else_block, depth + 1, "Else");
+
     if (node->next != NULL)
-    {
-        for (int i=0; i<indentation;i++) printf(" ");
-        printf("| Next: "); printNode(node->next, indentation+4);
-    }
-    printf("]");
+        printNode(node->next, depth + 1, "Next");
 }
 
 const Production rules[] = {

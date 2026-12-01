@@ -7,6 +7,7 @@
 #include "compiler.h"
 #include "lexic/token.h"
 
+#include <stdio.h>
 #include <stdlib.h>
 
 typedef enum {
@@ -55,11 +56,12 @@ extern const Action actionTable[NUM_STATES][NUM_TERMINALS];
 
 // Função de parsing
 // Recebe o contexto do compilador (arquivo source) e iniciará o processo de parsing do código-fonte, construindo a árvore de sintaxe abstrata (AST) e verificando a conformidade com a gramática da linguagem.
-int parser_parse(CompilerContext* ctx, ASTNode* rootNode);
+int parser_parse(CompilerContext* ctx, ASTNode* rootNode, int lexical, int syntactic, int debug);
 ASTNodeType getNodeTypeFromTerminals(Token token);
 ASTNodeType getNodeTypeFromNTerminals(Token token);
 ASTNode *copyASTNode(ASTNode *original);
 void initNode(ASTNode *node);
-void printNode(ASTNode *node, int indentation);
+const char* getASTTypeName(ASTNodeType type);
+void printNode(ASTNode *node, int depth, const char *label);
 
 #endif

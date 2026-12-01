@@ -75,9 +75,9 @@ TokenType lookup_token(const char *lexeme);
 
 // Retorna o tipo de token que um caractere pode iniciar
 TokenType infer_token_from_initial_char(const char initial_char);
-
 void token_print(const Token *t);
-
 void free_token(Token *token);
+const char* getTokenName(TokenType t);
+const char* getNonTerminalName(NonTerminal nt);
 #endif
 
