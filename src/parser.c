@@ -44,28 +44,28 @@ int parser_parse(CompilerContext *ctx) {
                 switch (node.type)
                     {
                         case AST_PROGRAM:
-                            node.block = copyASTNode(ASTStack[--sp]); // Ignora FIM, pega Lista de comandos
+                            node.block = copyASTNode(&ASTStack[--sp]); // Ignora FIM, pega Lista de comandos
                             sp -= 4; // Ignora INICIO, ID e PROGRAMA
                             break;
                         case AST_SENSOR:
                             sp--; // Ignora sujo/obstáculo
                             break;
                         case AST_BLOCK:
-                            node.block = copyASTNode(ASTStack[--sp]); // Ignora } e pega Lista de comandos
+                            node.block = copyASTNode(&ASTStack[--sp]); // Ignora } e pega Lista de comandos
                             sp--; // Ignora {}
                             break;
                         case AST_CMD:
                             switch (action.value) // Tratamento diferente dependendo da regra
                             {
                                 case 2:
-                                    node.next = copyASTNode(ASTStack[sp--]);
-                                    node.block = copyASTNode(ASTStack[sp--]);
+                                    node.next = copyASTNode(&ASTStack[sp--]);
+                                    node.block = copyASTNode(&ASTStack[sp--]);
                                     break;
                                 case 3:
                                     sp -= 2;
                                     break;
                                 case 4:
-                                    node.block = copyASTNode(ASTStack[sp--]); // Pega bloco e diminui
+                                    node.block = copyASTNode(&ASTStack[sp--]); // Pega bloco e diminui
                                     if (ASTStack[sp].type == AST_LITERAL) // Lida com o loop de repetição
                                     {
                                         node.rep = ASTStack[sp--].rep; // Pera variável de controle e vai para REPETIR
@@ -73,15 +73,15 @@ int parser_parse(CompilerContext *ctx) {
                                     }
                                     else // Lida com SE sem ELSE
                                     {
-                                        node.condition = copyASTNode(ASTStack[sp--]);
+                                        node.condition = copyASTNode(&ASTStack[sp--]);
                                         sp--;
                                     }
                                     break;
                                 case 5:
-                                    node.else_block = copyASTNode(ASTStack[sp--]);
+                                    node.else_block = copyASTNode(&ASTStack[sp--]);
                                     sp--;
-                                    node.block = copyASTNode(ASTStack[sp--]);
-                                    node.condition = copyASTNode(ASTStack[sp--]);
+                                    node.block = copyASTNode(&ASTStack[sp--]);
+                                    node.condition = copyASTNode(&ASTStack[sp--]);
                                     sp--;
                                     break;
                                 case 8:
