@@ -1,4 +1,4 @@
 # Recursos
 _Aqui colocamos os nossos materiais consolidados_
 - [[Definição da Linguagem do Professor]]
-- [[Definição da Nossa Linguagem]]
+- [[definicao_linguagem]]

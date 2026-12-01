@@ -10,7 +10,7 @@ Atribuido para:
 **Quero** que seja implementado a etapa de Análise Sintática e Tradução no projeto de compilador pré-existente. 
 **Para** que meus alunos aprendam análise sintática :D
 
-É necessário que seja utilizado como base a [[Definição da Linguagem do Professor]], com possibilidade de acrescentar itens em [[Definição da Nossa Linguagem]].
+É necessário que seja utilizado como base a [[Definição da Linguagem do Professor]], com possibilidade de acrescentar itens em [[definicao_linguagem]].
 ### Descrição do Professor
 Os grupos deverão:
 1. Implementar o analisador sintático usando o modelo Shift-Reduce com análise sintática 
@@ -39,11 +39,11 @@ de 45% (0,45) na nota total do trabalho de implementação (TI).
 	- [ ] Definição da gramática estendida/aumentada 
 		- Gramática do Professor
 		- Necessário formalizar
-		- [[Definição da Nossa Linguagem]]
+		- [[definicao_linguagem]]
 	- [ ] Enumerar as produções
 		- Gramática do Professor
 		- Necessário formalizar
-		- [[Definição da Nossa Linguagem]]
+		- [[definicao_linguagem]]
 	- [x] Construção do autômato LR
 		- Nosso Draw.io
 	- [x] Construção da tabela de análise 

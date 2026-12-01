@@ -16,3 +16,29 @@ Faz ambas as análises. Mostra passo a passo as ações que foram tomadas, os to
 
 5. `joncailu <input_file> -o <output_file>`
 Compila e salva no caminho especificado
+
+## Instalação
+
+```bash
+git clone https://github.com/lvlassis/compilador-joncailu.git
+cd compilador-joncailu
+make build
+```
+
+## Exemplo
+
+```bash
+./bin/joncailu examples/quadradinho.jkl -o quadradinho.py
+python quadradinho.py
+```
+
+## Documentação
+- [Definição da linguagem](docs/definicao_linguagem.md)
+- [Diagrama de Estados LR](docs/assets/diagrama_estados_lr.png)
+- [Tabela de Estados](docs/assets/tabela_de_estados.xlsx)
+
+## Autores
+- [Jonathas dos Santos](https://github.com/Jonathas3621)
+- [Lucas Vinícius de L. Assis](https://github.com/lvlassis)
+- [Caio Mota](https://github.com/Caio-Mota)
+

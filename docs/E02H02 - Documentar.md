@@ -5,11 +5,11 @@
 **Para** que seja cumprido o critério de aceitação: [[E02 - Atividade 3#^48bc51]]
 ## Critérios de Aceitação
 - [x] Definição dos Tokens
-	- [[Definição da Nossa Linguagem#Tokens]]
+	- [[definicao_linguagem#Tokens]]
 - [x] Definição da Gramática
-	- [[Definição da Nossa Linguagem#Gramática]]
+	- [[definicao_linguagem#Gramática]]
 - [x] Produções enumeradas
-	- [[Definição da Nossa Linguagem#Gramática]]
+	- [[definicao_linguagem#Gramática]]
 - [ ] Enumeração consistente com o Draw.io
 - [ ] Draw.io atualizado com autômato novo
 - [ ] Tabela atualizada com autômato novo
@@ -22,4 +22,4 @@
 	- Fluxo do código???
 	- Algoritmo???
 - [x] Itens documentados em documento único
-- [ ] Entrega de `.zip` com [[Definição da Nossa Linguagem]] + Documentos Anexos.
+- [ ] Entrega de `.zip` com [[definicao_linguagem]] + Documentos Anexos.

@@ -3,4 +3,4 @@ História: [[E01H01 - Definir linguagem]]
 Atribuido para:
 - #Lucas 
 ## Descrição
-Fazer a minha proposta de definição da linguagem no [[Definição da Nossa Linguagem]]
+Fazer a minha proposta de definição da linguagem no [[definicao_linguagem]]

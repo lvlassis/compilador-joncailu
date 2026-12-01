@@ -45,3 +45,8 @@
 	| `OBSTACULO` 
 5. `bloco` ->
     `ABRE_CHAVES` `lista_comandos` `FECHA_CHAVES` 
+
+## Diagrama de Estados LR
+![Diagrama de Estados LR](assets/diagrama_estados_lr.svg)
+## Tabela de Estados
+[Tabela de Estados](assets/tabela_de_estados.xlsx)

@@ -3,4 +3,4 @@ História: [[E01H01 - Definir linguagem]]
 Atribuido para:
 - #Jonathas 
 ## Descrição
-Criar minha versão do [[Definição da Nossa Linguagem]].
+Criar minha versão do [[definicao_linguagem]].
