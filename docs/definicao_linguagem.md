@@ -27,6 +27,7 @@
 | `TokenNULL`       | Erro léxico       | caractere não reconhecido                  |
 
 ## Gramática
+- `*programa` -> `programa`
 - `programa` -> `PROGRAMA` `ID` `INICIO` `lista_comandos` `FIM` 
 - `lista_comandos` ->
   - `comando` `lista_comandos`
