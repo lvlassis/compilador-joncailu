@@ -1,30 +1,39 @@
+#include <string.h>
 #include "parser.h"
 #include "compiler.h"
+#include "lexic/lexic.h"
 
 
 int main(int argc, char *argv[]) {
 
-    if (argc != 2)
+    const char *path = NULL;
+    int lexical_only = 0;
+
+    for (int i = 1; i < argc; i++)
+    {
+        if (strcmp(argv[i], "-l") == 0 || strcmp(argv[i], "--lexical") == 0)
+            lexical_only = 1;
+        else
+            path = argv[i];
+    }
+
+    if (path == NULL)
     {
         printf("joncailu: wrong number of arguments.\n");
-        printf("Try 'joncailu <file_path>'\n\n");
+        printf("Try 'joncailu [-l|--lexical] <file_path>'\n\n");
         return 1;
     }
 
-    FILE *file_pointer = fopen(argv[1], "r");
-    if (!file_pointer)
-    {
-        fprintf(stderr, "Couldn't open file %s", argv[1]);
-        return 1;
-    }
-
-    // Inicializa o contexto do compilador
-    // com examples/quadradinho.jkl
     CompilerContext ctx;
-    init_compiler(&ctx, file_pointer);
+    if (!init_compiler_from_path(&ctx, path))
+    {
+        fprintf(stderr, "Couldn't open file %s", path);
+        return 1;
+    }
+
+    if (lexical_only)
+        return lexic_analyze(&ctx) ? 0 : 1;
 
     // Executa a compilação!
-    parser_parse(&ctx);
-
-    return 0;
+    return parser_parse(&ctx);
 }
