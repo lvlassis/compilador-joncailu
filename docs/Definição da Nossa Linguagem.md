@@ -1,4 +1,4 @@
-# Definição da Nossa Linguagem
+# Linguagem Joncailu (.jkl)
 
 ## Tokens
 
@@ -17,10 +17,10 @@
 | `TokenLimpar`     | Palavra reservada | `limpar`                                   |
 | `TokenVoltarBase` | Palavra reservada | `voltar_base`                              |
 | `TokenID`         | Identificador     | nomes de programa e demais identificadores |
-| `TokenInt`        | Número            | sequência de dígitos, ex: `123` (`NUMERO`) |
-| `TokenLBrack`     | Delimitador       | `{` (`ABRE_CHAVES`)                        |
-| `TokenRBrack`     | Delimitador       | `}` (`FECHA_CHAVES`)                       |
-| `TokenSemicolon`  | Delimitador       | `;` (`PONTO_VIRGULA`)                      |
+| `TokenInt`        | Número            | sequência de dígitos, ex: `123`            |
+| `TokenLBrack`     | Delimitador       | `{`                                        |
+| `TokenRBrack`     | Delimitador       | `}`                                        |
+| `TokenSemicolon`  | Delimitador       | `;`                                        |
 | `TokenIgn`        | Ignorado          | espaço, tabulação, quebra de linha         |
 | `TokenComment`    | Comentário        | `#` até o fim da linha                     |
 | `TokenEOF`        | Fim de arquivo    | -                                          |
@@ -45,17 +45,3 @@
 	| `OBSTACULO` 
 5. `bloco` ->
     `ABRE_CHAVES` `lista_comandos` `FECHA_CHAVES` 
-
-## Tradução
-Segue um exemplo de tradução do programa para comandos Python: 
-```
-mover; 
-direita; 
-limpar; 
-```
-Tradução: 
-```
-robo.mover() 
-robo.direita() 
-robo.limpar() 
-```

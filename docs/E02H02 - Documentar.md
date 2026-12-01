@@ -8,14 +8,18 @@
 	- [[Definição da Nossa Linguagem#Tokens]]
 - [x] Definição da Gramática
 	- [[Definição da Nossa Linguagem#Gramática]]
-- [ ] Produções enumeradas
+- [x] Produções enumeradas
 	- [[Definição da Nossa Linguagem#Gramática]]
-	- Verificar se numeração está consistente com o Draw.io
+- [ ] Enumeração consistente com o Draw.io
+- [ ] Draw.io atualizado com autômato novo
+- [ ] Tabela atualizada com autômato novo
 - [x] Construção do Autômato LR
 	- Está no nosso Draw.io
 - [x] Construção da Tabela de Análise
 	- PDF do Caio
-- [ ] Realização da Análise
+~~- [ ] Realização da Análise~~
 	- Não sabemos do que se trata
 	- Fluxo do código???
-- [ ] Itens documentados em documento único
+	- Algoritmo???
+- [x] Itens documentados em documento único
+- [ ] Entrega de `.zip` com [[Definição da Nossa Linguagem]] + Documentos Anexos.
