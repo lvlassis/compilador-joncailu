@@ -2,8 +2,9 @@ programa quadradinho
 
 inicio
 
-repetir 5 {
+repetir 4 {
     mover;
+    direita;
 }
 
 fim
