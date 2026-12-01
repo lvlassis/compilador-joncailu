@@ -4,6 +4,8 @@
 
 // Função que chama repetidamente o analizado léxico para ler o próximo token
 int parser_parse(CompilerContext *ctx, ASTNode *rootNode, int lexical, int syntactic, int debug) {
+    int sucess_code = 0; // Sucess
+
     Token t;
     Action action;
     Production prod;
@@ -30,8 +32,21 @@ int parser_parse(CompilerContext *ctx, ASTNode *rootNode, int lexical, int synta
         else 
         {
             t = lexic_read_token(ctx);
-            if (t.type == TokenNULL || t.type == TokenIgn)
+
+            // No caso de haver um único erro léxico, o código objeto não deve ser gerado
+            if (t.type == TokenNULL)
+            {
+                sucess_code = 1;
                 continue;
+            }
+
+            // Não leva em conta comentários, quebras de linha, espaços, etc
+            if (t.type == TokenIgn || t.type == TokenComment)
+                continue;
+
+            // Não permite finalização com sucesso no caso de haver erros léxicos
+            if (t.type == TokenEOF && sucess_code)
+                return 1;
 
             if (lexical && !debug && t.type != TokenNULL) 
                 token_print(&t);
@@ -128,8 +143,8 @@ int parser_parse(CompilerContext *ctx, ASTNode *rootNode, int lexical, int synta
                 *rootNode = ASTStack[1];
                 return 0;
             case ACT_ERROR:
-                fprintf(stderr, "Syntax Error (l: %d, c: %d): Unexpected token\n", 
-                    ctx->row, ctx->column);
+                fprintf(stderr, "Syntax Error (l: %d, c: %d): Unexpected token [%s | %s]\n", 
+                    ctx->row+1, ctx->column+1, getTokenName(t.type), t.lexeme);
                 return 1;
         }
 

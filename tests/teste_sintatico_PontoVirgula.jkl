@@ -3,7 +3,7 @@ inicio
     repetir 16 {
         mover;
         se sujo {
-            limpar
+            limpar # Falta um ';'
         } senao {
             se obstaculo {
                 direita;

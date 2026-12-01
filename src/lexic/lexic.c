@@ -34,7 +34,7 @@ Token lexic_read_token(CompilerContext* ctx) {
         extract_lexeme(source_code, charOut);
 
         fprintf(stderr, "Lexic Error (l: %d, c: %d): Caracter not expected '%c'\n", 
-            ctx->row, ctx->column, charOut[0]);
+            ctx->row + 1, ctx->column, charOut[0]);
 
         finalToken = (Token) {TokenNULL, ""};
     }
