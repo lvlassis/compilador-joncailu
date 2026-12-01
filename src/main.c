@@ -1,15 +1,27 @@
-#include "include/parser.h"
-#include "include/compiler.h"
+#include "parser.h"
+#include "compiler.h"
 
 
-int main() {
+int main(int argc, char *argv[]) {
+
+    if (argc != 2)
+    {
+        printf("joncailu: wrong number of arguments.\n");
+        printf("Try 'joncailu <file_path>'\n\n");
+        return 1;
+    }
+
+    FILE *file_pointer = fopen(argv[1], "r");
+    if (!file_pointer)
+    {
+        fprintf(stderr, "Couldn't open file %s", argv[1]);
+        return 1;
+    }
+
     // Inicializa o contexto do compilador
     // com examples/quadradinho.jkl
     CompilerContext ctx;
-    ctx.current_pos = 0;
-    ctx.source_code = "programa quadradinho;\n\ninicio {\nrepetir {\nandar();\n andar();\n direita();\n }\n }\n";
-    ctx.column = 0;
-    ctx.row = 0;
+    init_compiler(&ctx, file_pointer);
 
     // Executa a compilação!
     parser_parse(&ctx);
