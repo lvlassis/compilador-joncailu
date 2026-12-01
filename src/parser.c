@@ -144,7 +144,7 @@ int parser_parse(CompilerContext *ctx, ASTNode *rootNode, int lexical, int synta
                 return 0;
             case ACT_ERROR:
                 fprintf(stderr, "Syntax Error (l: %d, c: %d): Unexpected token [%s | %s]\n", 
-                    ctx->row+1, ctx->column+1, getTokenName(t.type), t.lexeme);
+                    ctx->row+1, ctx->column - strlen(t.lexeme), getTokenName(t.type), t.lexeme);
                 return 1;
         }
 
