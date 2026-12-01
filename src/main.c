@@ -134,6 +134,7 @@ int main(int argc, char *argv[]) {
             return 1;
         }
 
+        init_python_file(out);
         generate_python(&rootNode, out, 0);
 
         fclose(out);

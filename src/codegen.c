@@ -63,3 +63,13 @@ void generate_python(ASTNode *node, FILE *out, int indent) {
         }
     }
 }
+
+void init_python_file(FILE *out) {
+    fprintf(out, "def mover():\n    print(\"Move\")\n\n");
+    fprintf(out, "def direita():\n    print(\"Direita\")\n\n");
+    fprintf(out, "def esquerda():\n    print(\"Esquerda\")\n\n");
+    fprintf(out, "def limpar():\n    print(\"Limpa\")\n\n");
+    fprintf(out, "def voltar_base():\n    print(\"Volta Base\")\n\n");
+    fprintf(out, "def sensor_sujo():\n    return True  # Simulação do sensor sujo\n\n");
+    fprintf(out, "def sensor_obstaculo():\n    return True  # Simulação do sensor de obstáculo\n\n");
+}
